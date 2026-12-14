@@ -8,13 +8,13 @@
   <title>AI-MBTI</title>
   <meta name="description" content="来测测你的岗位 MBTI，看看工作岗位的 AI 含量有多高。16 道题，找出 AI 能接手的活，领一份打工人自救指南。">
   <meta property="og:type" content="website">
-  <link rel="canonical" href="https://zhaoran-ai.github.io/ai-qiangfanwan16/">
-  <meta property="og:url" content="https://zhaoran-ai.github.io/ai-qiangfanwan16/">
+  <link rel="canonical" href="https://zhaoran-ai.github.io/ai-jobmbti/">
+  <meta property="og:url" content="https://zhaoran-ai.github.io/ai-jobmbti/">
   <meta property="og:site_name" content="AI-MBTI">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="AI-MBTI">
   <meta property="og:description" content="你的工作岗位，AI 含量多高？来测测岗位版 MBTI，看看哪些活 AI 能接手。">
-  <meta property="og:image" content="https://zhaoran-ai.github.io/ai-qiangfanwan16/share.jpg?v=ai-mbti">
+  <meta property="og:image" content="https://zhaoran-ai.github.io/ai-jobmbti/share.jpg?v=ai-mbti">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="一位上班族正在和 AI 机器人争夺一碗饭">
@@ -3326,7 +3326,7 @@ window.NODE_CARD_LINK = code => {
   const preview=!/^https?:$/.test(location.protocol) || /^(?:localhost|0\.0\.0\.0|127\.[\d.]+|\[::1\])$/i.test(location.hostname);
   const lan=!preview && /^(?:192\.168\.|10\.|172\.(?:1[6-9]|2\d|3[01])\.)|\.local$/i.test(location.hostname);
   // Offline previews target the published site. No local file paths or answers enter the QR.
-  const u=new URL(preview?"https://zhaoran-ai.github.io/ai-qiangfanwan16/":location.href);
+  const u=new URL(preview?"https://zhaoran-ai.github.io/ai-jobmbti/":location.href);
   u.username=u.password=u.search="";
   u.pathname=u.pathname.replace(/\/index\.html$/i,"/");
   u.hash="card/"+code;
@@ -3910,7 +3910,7 @@ if(location.protocol==="file:"){const art=document.createElement("script");art.s
       const src=window.INVITE_COVER || "images/invite.jpg";
       modal(`<h2 id="dialogTitle">保存宣传图</h2>
         <img class="invite-image" alt="AI-MBTI，宣传封面" src="${src}">
-        <p class="invite-note">可长按保存。<a href="https://zhaoran-ai.github.io/ai-qiangfanwan16/" target="_blank" rel="noopener">打开线上测试</a></p>
+        <p class="invite-note">可长按保存。<a href="https://zhaoran-ai.github.io/ai-jobmbti/" target="_blank" rel="noopener">打开线上测试</a></p>
         <a class="primary invite-file" download="${mainTitle}.jpg" href="${src}">下载封面</a>`);
       if(window.INVITE_COVER){
         get("dialog").querySelector(".invite-file").onclick=event=>{
