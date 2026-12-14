@@ -970,7 +970,7 @@ window.NODE_PROFILES = {
 (() => {
   "use strict";
 
-  // 先按维度编题，展示时交叉排列。两版各维度正反题数量相等，正反向权重总和相同。
+  // 每四题的主维度各不相同。前 16 题在两个版本中完全相同。
   const axes = [
     {name:"工作方式", prompt:"平时需要别人配合吗？",
      positive:["I", "独立完成", "Independent"], negative:["C", "多人配合", "Coupled"]},
@@ -982,98 +982,116 @@ window.NODE_PROFILES = {
      positive:["S", "低风险", "Stable"], negative:["A", "责任重", "Accountable"]}
   ];
 
-  // 每组前四题用于快测。12、11、10、9 分别代表系数 1.2、1.1、1、0.9。
-  // 整数运算可以保证刚好落在中点的结果不会因为浮点误差而偏向一侧。
-  // 按页面顺序显示。分值与按键位置分开，符合=3、一半一半=2、不符合=1。
   const choices = [{value:3,label:"符合"},{value:2,label:"一半一半"},{value:1,label:"不符合"}];
-  // 每行依次是权重、场景、判断句、关键词。关键词只帮助理解题意。
-  const bank = [
-    [
-      [12,"先想好近一个月最常做的一类工作","平时拿到工作要求，就能直接开工。","工作要求明确"],
-      [-11,"想想平时的工作进度","别人没做完前一步，自己就得等。","进度取决于别人"],
-      [-10,"想想平时最费工夫的那一步","这一步得几个人一起做。","需要多人配合"],
-      [9,"碰到常见的小麻烦时","自己就能解决，不用找人帮忙。","小问题自己解决"],
-      [10,"想换个做法时","用哪种方法，自己就能定。","做法自己定"],
-      [-10,"开始工作前","谁负责哪一块，得先和别人商量。","分工要商量"],
-      [10,"安排一天的工作时","手上的活先做哪件，自己说了算。","顺序自己排"],
-      [-10,"想想平时怎么赶进度","想按时做完，得经常催别人。","进度靠催"],
-      [10,"别人改了工作安排时","手上的活，还能按原计划做。","进度不受影响"],
-      [-10,"交出最后的成果前","得和别人来回改几轮，才算做完。","要一起反复改"],
-      [10,"想想平时的工作时间","和别人错开时间，也能把活干完。","可以错开时间做"],
-      [-10,"把工作交给下一位时","交接完了，还得跟对方一起往下做。","交接后仍要配合"]
-    ],
-    [
-      [12,"比如看笔记、翻聊天记录","工作需要的信息，查现有记录就能找齐。","关键信息有记录"],
-      [-11,"换个同样熟练的人接手时","有些关键细节，得问做过的人才知道。","细节靠口头交代"],
-      [-10,"比如听语气、看现场、试手感","要弄清实际情况，得靠亲自观察。","离不开现场观察"],
-      [9,"想知道工作进度时","翻一下记录，就知道做到哪一步了。","进度有记录"],
-      [-10,"工作要求有变化时","具体改了什么，事后得靠人回忆。","变动靠人记"],
-      [10,"回头看以前的工作时","当初为什么这么做，记录里写得很清楚。","原因有记录"],
-      [-10,"新人学这份工作时","关键的窍门，得跟着熟手做才能学会。","窍门靠人教"],
-      [10,"发现工作有差错时","顺着记录往回查，就能找出哪一步错了。","出错有记录可查"],
-      [-10,"想核对以前的约定时","当初怎么说好的，得问当时参与的人。","约定靠人记"],
-      [10,"工作完成一段时间后","当时交出去的成果，还能原样找出来。","成果有留底"],
-      [-10,"比如机器异响、说话语气变了","当时察觉到的异常，事后很难查到记录。","异常很少有记录"],
-      [10,"交接工作时","还有哪些事没做完，看记录就知道。","待办有记录"]
-    ],
-    [
-      [12,"遇到常见问题时","照着现有的规定，就知道该怎么办。","有规定可依"],
-      [-11,"几件事赶在一起时","没有固定顺序，得当场看哪件更急。","先后看情况"],
-      [-10,"想想谁会用到工作成果","做得好不好，主要看对方满不满意。","好坏看满意度"],
-      [9,"大家意见不一致时","哪种做法更合适，对照标准就能定。","有分歧看标准"],
-      [10,"碰到少见的问题时","查一查规定，也能找到处理办法。","特殊情况有规定"],
-      [-10,"两项要求没法同时满足时","先满足哪一项，得看对方更在意什么。","取舍看对方需求"],
-      [10,"检查工作成果时","出了哪些错就得重做，事先有规定。","返工有标准"],
-      [-10,"几种做法都合格时","最后选哪种，主要靠个人眼光。","选择靠眼光"],
-      [10,"准备收尾时","做到什么程度算完成，事先就有标准。","完成有标准"],
-      [-10,"给不同的人做同样的工作时","就算要求一样，做法也得看对方的喜好。","做法看对方喜好"],
-      [10,"别人问起为什么这么做时","对照规定或数据，就能说清理由。","决定有明确依据"],
-      [-10,"有人提出特殊要求时","能不能破例，得看对方的具体处境。","破例看处境"]
-    ],
-    [
-      [12,"工作交出去后才发现有遗漏","把漏掉的部分补上，影响就基本消除了。","补上就能解决"],
-      [-11,"工作出了差错时","就算及时改好了，做决定的人也得担责。","改好也要担责"],
-      [-10,"想想这份工作会影响到谁","工作一出错，就会耽误别人的要紧事。","会耽误别人"],
-      [9,"工作需要返工时","自己重做就行，别人不用跟着改。","只需自己返工"],
-      [10,"想想发现差错时还有多少时间","通常来得及改正，能避免损失。","来得及补救"],
-      [-10,"工作出了差错时","要解决问题，得由负责人亲自出面。","负责人要出面"],
-      [10,"工作有一处做错时","改好那一部分，其他的还能照用。","只需改一部分"],
-      [-10,"别人已经接手往下做时","前面一出错，别人就得从头再来。","别人也要重做"],
-      [10,"把差错改好后","再检查一遍，这事就算处理完了。","改完复查就行"],
-      [-10,"工作出了差错时","除了改错，还得写一份情况说明。","要书面说明"],
-      [10,"工作交出去后才发现有遗漏","漏掉的内容晚点补，也不影响正常使用。","晚补影响小"],
-      [-10,"别人根据工作结果做了决定","哪怕后来发现有错，决定也很难撤回。","决定很难撤回"]
-    ]
-  ];
-  // 每四题覆盖四个维度，两版共用题目的 ID、顺序、方向和权重。
-  const order = [1,14,25,38, 15,40,3,26, 27,4,39,13, 37,16,28,2,
-                 5,17,30,41, 42,29,6,18, 19,7,43,32, 31,44,20,8,
-                 21,9,33,46, 45,22,10,34, 35,48,23,11, 12,24,47,36];
-  const questions = order.map((id,index)=>{
-    const axis = Math.floor((id-1)/12);
-    const [weight,cue,text,keyword] = bank[axis][(id-1)%12];
-    return {id,axis,weight,cue,text,keyword,index};
-  });
   const modes = {quick:{label:"快速测试",count:16},full:{label:"完整测试",count:48}};
   const hiddenCode="5050";
+  // 字母表示选「符合」时支持哪一端。第一项为主，第二项可选。以百分之一分存储，避免浮点误差。
+  const rows = [
+    // 第 1 至 16 题
+    [{"I":100,"D":20},"先想好近一个月最常做的一类工作","看完工作说明，自己就能直接开工。","开工不用再问人"],
+    [{"D":88},"平时想知道工作进度时","翻一下记录，就知道做到哪一步了。","进度有记录"],
+    [{"R":128},"碰到日常问题时","照着已有的规定，就知道该怎么处理。","有规定可依"],
+    [{"A":128},"想想工作出错会有什么影响","这类工作一旦出错，损失往往很难挽回。","后果难挽回"],
+    [{"D":128},"想想平时要用的资料","工作需要的关键信息，查记录就能找全。","关键信息有记录"],
+    [{"S":88,"I":30},"平时出现小差错时","自己补一下，工作成果就能照常用。","小错自己能补"],
+    [{"C":112},"工作进行到一半时","常常得等别人确认，才能接着往下做。","进度要等别人"],
+    [{"R":100,"A":20},"想想平时怎么分清责任","出了错该由谁负责，事先有明确规定。","担责有规定"],
+    [{"H":112},"几种做法都合格时","最后怎么选，主要看对方喜欢哪一种。","取舍看偏好"],
+    [{"I":88,"A":30},"需要有人为结果负责时","通常由自己一个人做最后的决定。","独立做重要决定"],
+    [{"S":100},"工作交出去后才发现有遗漏","漏掉的内容，事后补齐就没什么影响了。","遗漏可以补救"],
+    [{"D":100,"H":30},"想知道对方更看重什么时","翻看以前的记录，就知道对方更喜欢哪种做法。","偏好有记录"],
+    [{"S":112,"R":20},"想想平时需要返工的情况","照常规步骤重做一遍，就能消除影响。","按步骤能补救"],
+    [{"T":112,"I":20},"想想平时最难把握的细节","这些细节，主要靠自己积累的经验来判断。","细节靠个人经验"],
+    [{"R":88,"D":30},"大家意见不一致时","对照写下来的标准，就能决定用哪种做法。","分歧看书面标准"],
+    [{"I":128},"想想平时最花时间的那部分工作","这部分工作，一个人就能从头做到尾。","主要工作独立做"],
+    // 第 17 至 32 题
+    [{"I":95},"想换一种做法时","用哪种方法，通常自己就能定。","做法自己定"],
+    [{"T":108,"C":18},"工作要求有变化时","事后想弄清改了什么，得去问当时在场的人。","变动要找人问"],
+    [{"H":108},"两项要求没法同时满足时","先保哪一项，要看对方更在意什么。","取舍看对方需求"],
+    [{"S":108},"想想平时发现差错的时间","发现问题时，通常还来得及补救。","来得及补救"],
+    [{"A":115,"C":26},"出了比较棘手的差错时","得请负责人出面，事情才能解决。","负责人要出面"],
+    [{"R":115,"D":26},"遇到少见的问题时","翻看已有的规定，也能找到处理办法。","少见问题有据可查"],
+    [{"C":108,"H":15},"开始一项日常工作前","谁做哪一部分，常得看情况再商量。","分工要商量"],
+    [{"D":115},"回头看以前的工作时","当初为什么这样做，记录里写得很清楚。","原因有记录"],
+    [{"T":120},"想想新人怎么学会这份工作","关键的窍门，得跟着熟手做才能学会。","窍门靠人教"],
+    [{"I":90},"安排一天的工作时","手上的活先做哪件，自己说了算。","顺序自己排"],
+    [{"S":104},"工作中有一处做错时","改好那一部分，其他的还能照用。","只需改一部分"],
+    [{"H":95},"几种办法都行得通时","选哪种更好，主要凭个人眼光。","选择靠眼光"],
+    [{"R":104,"S":23},"检查工作成果时","哪些小错改完就能交，事先有明确标准。","小错有处理标准"],
+    [{"A":120},"别人已经接手往下做时","前面一出错，别人做好的部分也得重来。","别人也要重做"],
+    [{"D":104,"R":23},"查找差错时","对照工作记录，就知道哪一步没按规定做。","记录能查出差错"],
+    [{"I":115,"D":18},"按计划赶进度时","照着排好的时间表，自己就能按时完成。","按计划独立完成"],
+    // 第 33 至 48 题
+    [{"D":90},"想核对以前的约定时","双方说好的内容，事后都有记录可查。","约定有留底"],
+    [{"I":104,"S":18},"同事临时换了工作安排","手上的工作照常做，也不会耽误别人。","安排互不影响"],
+    [{"R":120},"准备收尾时","做到什么程度算完成，事先有明确标准。","完成有标准"],
+    [{"A":90,"D":15},"把差错改好后","还得写一份说明，交代事情的经过。","改后要写说明"],
+    [{"S":95},"发现交出去的版本有误时","换成正确的版本，事情就算处理完了。","换版本就能解决"],
+    [{"D":98,"A":26},"重要的工作交出去后","最后是谁签字确认的，事后都能查到。","签字有记录"],
+    [{"C":120,"H":26},"交出最后的成果前","得听取几个人的意见，来回改几轮。","多人反复协商"],
+    [{"H":98},"给不同的人做同一类工作时","要求差不多，做法也得看对方的喜好。","做法看喜好"],
+    [{"R":90,"D":23},"别人问起为什么这样做时","找出当时的数据，就能讲清判断依据。","判断能用数据说明"],
+    [{"S":98},"别人已经根据工作结果做了决定","后来发现有错，原来的决定还能及时撤回。","决定可以撤回"],
+    [{"T":95,"H":18},"察觉情况不太对时","常要凭现场的细微变化，判断问题出在哪。","异常靠现场察觉"],
+    [{"I":98},"想想和别人错开时间工作的情况","即使大家上班时间不同，活也能照常做完。","可以错开时间做"],
+    [{"C":85},"工作交接以后","还得和接手的人一起往下做。","交接后仍要配合"],
+    [{"D":85,"I":23},"隔一阵子再接着做时","只看留下的记录，自己就能接着做。","靠记录能接着做"],
+    [{"S":85,"I":15},"工作交出去才发现少了一项","自己晚点补上，也不影响别人正常使用。","晚补不影响使用"],
+    [{"H":85,"A":15},"碰到有风险的特殊要求时","能不能破例，主要看对方的具体处境。","破例要看处境"],
+  ];
+  const questions=rows.map(([points,cue,text,keyword],index)=>{
+    const parts=Object.entries(points).map(([letter,amount])=>{
+      const axis=axes.findIndex(a=>a.positive[0]===letter || a.negative[0]===letter);
+      return {axis,weight:axes[axis].positive[0]===letter?amount:-amount};
+    });
+    const weights=axes.map(()=>0);
+    for(const {axis,weight} of parts)weights[axis]=weight;
+    return {id:index+1,index,cue,text,keyword,...parts[0],parts,weights};
+  });
+
+  // 同一维度打平时，只用确实有方向的题选参考字母，原分数仍为 50%。
+  function tieBreak(axis,answers){
+    let best=0, source=null, overall=0, first=0;
+    for(let i=0;i<answers.length;i++){
+      const direction=answers[i]-2;
+      if(!direction)continue;
+      const q=questions[i], value=q.weights[axis]*direction;
+      if(Math.abs(value)>Math.abs(best)){best=value;source=i;}
+      const main=q.weight*direction;
+      overall+=main;
+      if(!first)first=main;
+    }
+    // 本维所有线索都是中性时，只为了挑一张参考图鉴而沿用其余主项的合计方向。
+    // 若主项合计也持平，取第一道有方向的主项。两种情况均标注本维没有倾向。
+    return {direction:best || overall || first,source};
+  }
+
+  function resolveCode(totals,answers){
+    if(totals.every(v=>v===0) && answers.every(a=>a===2))return hiddenCode;
+    return axes.map(({positive,negative},i)=>{
+      const direction=totals[i] || tieBreak(i,answers).direction;
+      return (direction>0?positive:negative)[0];
+    }).join("");
+  }
   function score(answers) {
     if (!Array.isArray(answers) || !Object.values(modes).some(m=>m.count===answers.length))
       throw new TypeError("请完成所选版本的全部题目。");
-    const totals=axes.map(()=>0);
-    const limits=axes.map(()=>0);
-    for (const {axis,weight,index} of questions.slice(0,answers.length)) {
-      const answer=answers[index];
+    const totals=axes.map(()=>0), limits=axes.map(()=>0);
+    for(let i=0;i<answers.length;i++){
+      const answer=answers[i];
       if (![1,2,3].includes(answer)) throw new RangeError("请为每一题选一个答案。");
-      totals[axis] += (answer-2)*weight;
-      limits[axis] += Math.abs(weight);
+      for(const {axis,weight} of questions[i].parts){
+        totals[axis]+=(answer-2)*weight;
+        limits[axis]+=Math.abs(weight);
+      }
     }
-    // 全选中间项才解锁彩蛋。正反题相互抵消也能得到四个 50%，仍按常规计分。
-    const code=answers.every(answer=>answer===2) ? hiddenCode :
-      axes.map(({positive,negative},i)=>(totals[i]>=0?positive:negative)[0]).join("");
+    const code=resolveCode(totals,answers);
     const percentages=totals.map((total,i)=>50+50*total/limits[i]);
-    return {totals,limits,percentages,code};
+    const ties=totals.flatMap((total,axis)=>total || code===hiddenCode
+      ? [] : [{axis,source:tieBreak(axis,answers).source}]);
+    return {totals,limits,percentages,code,ties};
   }
-  window.NODE_QUIZ = {axes,questions,choices,score,modes,hiddenCode};
+  window.NODE_QUIZ = {axes,questions,choices,score,modes,hiddenCode,resolveCode};
 })();
 
 </script>
@@ -3447,8 +3465,8 @@ window.NODE_DIMENSIONS = code => window.NODE_QUIZ.axes.map(({name,positive,negat
   return {name,letter,label};
 });
 window.NODE_NOTE = "本测试为职场趣味解读，文中数字和预测并非实测结论，不构成用人或职业建议。";
-window.NODE_TIE_NOTE = (code,scores) => !window.NODE_SPECIAL(code) && scores?.every(n=>n===50)
-  ? "四项均为 50%，按平分规则归入 "+code+"，仅供参考。"
+window.NODE_TIE_NOTE = (code,scores) => !window.NODE_SPECIAL(code) && scores?.some(n=>n===50)
+  ? "持平的项目仍显示 50%，图鉴仅供参考。"
   : "";
 // Only an actual answer set has percentages. The atlas indicates direction without inventing scores.
 window.NODE_TRAITS = (code,scores) => window.NODE_QUIZ.axes.map(({name,prompt,negative,positive},i)=>{
@@ -3456,7 +3474,7 @@ window.NODE_TRAITS = (code,scores) => window.NODE_QUIZ.axes.map(({name,prompt,ne
   const right=code[i]===positive[0];
   const side=right?positive:negative;
   const strength=value===null?null:Math.max(value,100-value);
-  const percent=strength===null?"":(strength>50&&strength<50.5?strength.toFixed(1):Math.round(strength))+"%";
+  const percent=strength===null?"":(strength>50&&strength<50.5?strength.toFixed(strength<50.05?2:1):Math.round(strength))+"%";
   const text=value===null?"偏向"+side[1]:value===50?"两端各占 50%":side[1]+" "+percent;
   return {name,prompt,value,text,lean:right?"right":"left",left:negative[0]+" "+negative[1],right:positive[0]+" "+positive[1]};
 });
@@ -3964,7 +3982,8 @@ if(location.protocol==="file:"){const art=document.createElement("script");art.s
   const paletteOf = window.NODE_PALETTE_KEY;
   const isHidden = window.NODE_SPECIAL;
   const profileFor = window.NODE_PROFILE;
-  const storageKey="ai-qiangfanwan16.v6.agreement";
+  // 题意和计分方向已调整，旧版答案不能按相同题号套用。
+  const storageKey="ai-jobmbti.v7.weighted";
   const blank=()=>({mode:"quick",answers:[],step:0,counted:false});
   function restore(){
     try {
@@ -3972,7 +3991,7 @@ if(location.protocol==="file:"){const art=document.createElement("script");art.s
       if (s && Object.hasOwn(modes,s.mode) && Array.isArray(s.answers) &&
           s.answers.length<=modes[s.mode].count && s.answers.every(a=>[1,2,3].includes(a)) &&
           Number.isInteger(s.step) && s.step>=0 && s.step<=s.answers.length && s.step<modes[s.mode].count)
-        // 旧版本已经完成的答卷只供回看，避免刷新时补记。
+        // 完成过的答卷只供回看，避免刷新时补记。
         return {...s,counted:s.counted===true || s.answers.length===modes[s.mode].count};
     } catch {}
     return blank();
@@ -4113,9 +4132,12 @@ if(location.protocol==="file:"){const art=document.createElement("script");art.s
   get("openReview").onclick=()=>{if(!timer)go("review")};
   function contribution(a,i){
     if(!finished())return "";
-    const {axis,weight}=questions[i],group=axes[axis],value=(a-2)*weight;
-    const target=value>0?group.positive:group.negative;
-    return `<small>${group.name} · ${value===0?"一半一半，记 0 分":target[0]+" "+target[1]+" +"+(Math.abs(value)/10).toFixed(1)}</small>`;
+    return questions[i].parts.map(({axis,weight},j)=>{
+      const group=axes[axis],value=(a-2)*weight;
+      const target=value>0?group.positive:group.negative;
+      const points=value===0?"0 分":target[0]+" "+target[1]+" +"+(Math.abs(value)/100).toFixed(2);
+      return `<small>${j?"同时影响":""}${group.name} · ${points}</small>`;
+    }).join("");
   }
   function reviewRow(i){
     const a=state.answers[i],q=questions[i];
@@ -4295,19 +4317,22 @@ if(location.protocol==="file:"){const art=document.createElement("script");art.s
   get("returnButton").onclick=()=>go(origin);
 
   function renderReport(){
-    const {code,percentages,totals}=score(state.answers);
+    const {code,percentages,totals,ties}=score(state.answers);
     const isQuick=state.mode==="quick";
-    const ties=axes.filter((_,i)=>totals[i]===0).map(a=>a.name);
+    const undecided=ties.filter(t=>t.source===null).map(t=>axes[t.axis].name);
     const close=axes.filter((_,i)=>totals[i]!==0 && Math.abs(percentages[i]-50)<=10).map(a=>a.name);
-    const tie=window.NODE_TIE_NOTE(code,percentages);
+    const note=state.answers.every(a=>a===state.answers[0]) && !isHidden(code)
+      ?"每题都选了「"+response(state.answers[0])+"」。有些题是从相反的角度问的，建议回看答案，确认符合平时的工作情况。"
+      :window.NODE_TIE_NOTE(code,percentages);
     const hints=[
-      ties.length && ties.length<axes.length?ties.join("、")+"两端持平，暂取右侧字母。":"",
+      ...ties.filter(t=>t.source!==null).map(t=>axes[t.axis].name+"两端持平，暂按第 "+(t.source+1)+" 题归类。"),
+      undecided.length?undecided.join("、")+"的相关题目都选了「一半一半」，这些字母仅用于匹配参考图鉴。":"",
       close.length?close.join("、")+"两边的倾向比较接近。":""
     ].join("");
     get("report").innerHTML=`
       <div class="bar result-top"><b>${isHidden(code)?"解锁隐藏图鉴":current().label+"结果"}</b><span>${icon("M5 12l5 5 9-10")} 已答 ${current().count} 题</span></div>
       ${isHidden(code)?`<p class="half-note">${current().count} 道题，全选一半一半。<strong>这份坚持倒是百分之百。</strong></p>`:""}
-      ${tie?`<p class="tie-note">${tie}</p>`:""}
+      ${note?`<p class="tie-note">${note}</p>`:""}
       ${profileIntro(code,"result")}${recommendations(code)}
       ${traits(code,percentages,hints)}
       ${isQuick?`<div class="more"><span>保留快测进度，再答 32 题看完整结果。</span>
