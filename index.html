@@ -292,6 +292,7 @@ dialog:has(.profile-hero) .close{position:sticky;top:12px;margin:12px 13px -60px
 .part-label>span:after{content:"";position:absolute;bottom:.1em;left:-.08em;right:-.12em;background:var(--bright);height:.36em;z-index:-1;opacity:.43;transform:rotate(-1.5deg);border-radius:.3em .13em .25em .1em}
 .reading p,#dialogContent .reading p{font-size:1.055rem;line-height:1.9;font-weight:400;color:#384551;overflow-wrap:anywhere;letter-spacing:.01em;text-wrap:pretty}
 .reading strong{font-weight:690;color:var(--deep)}
+.reading[data-palette="secret"] p+p{margin-top:.65em}
 .reading .job-guess p,#dialogContent .job-guess p{font-size:.985rem;font-weight:550;color:var(--deep);line-height:1.9;text-wrap:pretty}
 .job-guess p span{display:inline-block;max-width:100%}
 .reading .story .job-guess{background:var(--light);padding:20px 24px;border-radius:16px;border:0}
@@ -629,11 +630,37 @@ window.NODE_HIDDEN_PROFILE = {
   name: "首席端水官",
   headline: "唯一拿得准的事，就是每道题都拿不准",
   alt: "一位领带飞起的上班族，正努力端平两杯水。",
-  diagnosis: "这份工作到底有多复杂，能让你一道题都拿不准？问能不能自己干，你说一半一半。问出了事谁负责，你还想一半一半。仔细一想也对，平时一半的事你做不了主，出了事，另一半也归你管。",
-  ai: "AI 试着替你写周报，五秒就填完了表格。看到最后一栏的“下周能按时交付吗”，它也卡住了。看完你这一整排答案，它默默删掉了“能”和“不能”，写下四个字——稳步推进。",
-  jobs: "跨部门项目协调、综合行政、运营主管、岗位说明书里专管“其他工作”的那个人",
-  rescue: "把“写周报”和“催八个人交周报”分开测。前一份可能五分钟就能交给 AI，后一份得先弄清楚，为什么八个人里有三个说自己不归你管。",
-  action: "建议先给岗位说明书动一刀。把最后那句“完成其他交办事项”展开写写。要是比前面十条加起来还长，恭喜，终于找到这个岗位的主营业务了。"
+  diagnosis: [
+    "你的工作到底有多复杂，能让你一道题都拿不准？",
+    "一半靠自己，一半靠别人；一半靠规则，一半靠感觉；一半可以被 AI 替代，另一半暂时说不好。",
+    "当然，还有一种可能，你就是想看看全部选一半一半，我能给你编出个什么玩意儿来。",
+    "恭喜你，成功解锁隐藏人格。"
+  ].join("\n"),
+  ai: [
+    "经过严谨的分析，目前 AI 已经能够百分之百替你完成一项工作。",
+    "下次做这套测试的时候，帮你一直点中间。",
+    "至于其他工作，AI 看完你的答卷，也很难给出一个明确的答案。"
+  ].join("\n"),
+  jobs: [
+    "暂时无法识别物种。",
+    "可能是一人身兼数职的小公司元老、什么都得管的部门负责人、刚入职还没搞清楚自己要干什么的新人。",
+    "也可能是一位正在带薪摸鱼的互联网游客。"
+  ].join("\n"),
+  rescue: [
+    "建议先花点时间搞清楚自己到底是干什么的。",
+    "如果工作真的这么复杂，试着把它拆开来测。比如同样是当老师，批改选择题和处理两个学生打架，完全是两种工作。",
+    "当然，如果你只是来捣乱的，恭喜你，今天的摸鱼任务已经圆满完成。"
+  ].join("\n"),
+  action: [
+    "建议暂缓动刀。",
+    "如果一个员工什么工作都沾一点，什么事情都参与一半，很有可能他拿着一个人的工资，干着三个人的活。",
+    "这种员工最容易出现的情况是，在的时候不知道他有什么用，走了以后发现，怎么什么事都没人干了。"
+  ].join("\n")
+};
+// 在网页与长图上保留同样的分段和加粗位置。
+window.NODE_HIDDEN_PARAGRAPHS = key => {
+  const emphasis = {diagnosis:3,ai:1,jobs:0,action:0};
+  return window.NODE_HIDDEN_PROFILE[key].split("\n").map((text,i)=>({text,bold:emphasis[key]===i}));
 };
 window.NODE_PROFILE = code => code===window.NODE_QUIZ.hiddenCode ? window.NODE_HIDDEN_PROFILE : window.NODE_PROFILES[code];
 
@@ -3389,8 +3416,18 @@ window.NODE_POSTER = async (src,code,scores=null,cover=false) => {
   const tie=window.NODE_TIE_NOTE(code,scores);
   const items=Object.keys(headings).map(key=>{
     const jobs=key==="jobs",size=jobs?40:43,pitch=jobs?62:68;
-    const lines=wrap(p[key],jobs?964:1044,size,400,jobs);
-    return {key,size,lines,pitch,height:(jobs?204:190)+pitch*lines.length};
+    const paragraphs=hidden?window.NODE_HIDDEN_PARAGRAPHS(key):[{text:p[key],bold:false}];
+    const lines=[];
+    let offset=0;
+    for(const {text,bold} of paragraphs){
+      if(lines.length)offset+=22;
+      const weight=bold?720:400;
+      for(const line of wrap(text,jobs?964:1044,size,weight,jobs && !hidden)){
+        lines.push({line,weight,offset});
+        offset+=pitch;
+      }
+    }
+    return {key,size,lines,height:(jobs?204:190)+offset};
   });
   const top=cover?1304:1316;
   let insert=top+(tie?107:28);
@@ -3437,13 +3474,13 @@ window.NODE_POSTER = async (src,code,scores=null,cover=false) => {
   }
   if(!cover){
     if(tie)type(tie,600,top+66,34,540,mute,1080,"center");
-    for(const {key,y,pitch,size,lines,height} of items){
+    for(const {key,y,size,lines,height} of items){
       const jobs=key==="jobs";
       if(jobs) rect(53,y+6,1094,height-20,38,light);
       else if(key==="diagnosis" || key==="rescue")rect(74,y+height-2,1052,2,1,"#e1e8ea");
       const x=jobs?97:74;
       title(key,headings[key],x,y+(jobs?69:67),jobs?47:53);
-      lines.forEach((line,i)=>type(line,x,y+149+pitch*i,size,400,jobs?deep:body,jobs?1006:1074));
+      lines.forEach(({line,weight,offset})=>type(line,x,y+149+offset,size,weight,jobs||weight>400?deep:body,jobs?1006:1074));
     }
     rect(50,statsY,1100,732,40,tint);
     title("traits","思维倾向",95,statsY+77);
@@ -3704,7 +3741,12 @@ if(location.protocol==="file:"){const art=document.createElement("script");art.s
       const lead=p[key].match(/^.{3,50}?[。！？]”?/u)?.[0];
       return lead && key!=="ai" && lead.length < p[key].length-12 ? "<strong>"+lead+"</strong>"+p[key].slice(lead.length) : p[key];
     }
-    const part=(k,cls)=>`<section class="${cls}">${sectionTitle(k,"h3")}<p>${body(k)}</p></section>`;
+    function part(k,cls){
+      const copy=isHidden(code)
+        ? window.NODE_HIDDEN_PARAGRAPHS(k).map(({text,bold})=>`<p>${bold?"<strong>"+text+"</strong>":text}</p>`).join("")
+        : `<p>${body(k)}</p>`;
+      return `<section class="${cls}">${sectionTitle(k,"h3")}${copy}</section>`;
+    }
     return `<div class="reading" data-palette="${paletteOf(code)}" style="${theme(code)}">
       <div class="story">${part("diagnosis","diagnosis")}${part("ai","ai-task")}${part("jobs","job-guess")}</div>
       <div class="solutions">${part("rescue","rescue")}${part("action","action")}</div>
