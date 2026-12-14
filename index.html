@@ -267,9 +267,7 @@ dialog:has(.profile-hero) .close{position:sticky;top:12px;margin:12px 13px -60px
 .card-actions button:disabled{opacity:.55;cursor:progress}
 .card-main{color:white;background:var(--deep);box-shadow:0 5px 10px #112d3712}
 .card-cover{background:#ffffff99;color:var(--deep);border-color:#ffffffd9!important}
-.card-actions .download-status,.card-actions small{width:100%;font-size:.795rem;font-weight:500;line-height:1.4;color:var(--deep);opacity:.71;padding-left:3px}
-.card-actions .download-status:empty,.card-actions:has(.download-status:not(:empty)) small{display:none}
-.share-preview{width:100%;margin:12px 0 0;border-radius:12px}
+.card-actions small{width:100%;font-size:.795rem;font-weight:500;line-height:1.4;color:var(--deep);opacity:.71;padding-left:3px}
 @media(hover:hover){
  .card-actions button:hover{transform:translateY(-2px)}
  .card-cover:hover{background:#fff}
@@ -339,17 +337,17 @@ dialog:has(.profile-hero) .close{position:sticky;top:12px;margin:12px 13px -60px
  .profile-hero .identity-copy,#dialogContent .profile-hero .identity-copy{padding:8px 4.6% 0;text-align:center}
  .profile-hero .report-title,#dialogContent .profile-hero #dialogTitle{font-size:clamp(33px,10.6cqw,50px)}
  .identity-copy .tagline,#dialogContent .identity-copy .tagline{margin:10px auto 0;font-size:clamp(16px,4.85cqw,20px);line-height:1.54;max-width:23em;text-wrap:balance}
- .role-dimensions{order:3;background:none;padding:0;margin:20px 2.5% 0;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .role-dimensions{order:3;background:none;padding:0;margin:0 2.5% 22px;grid-template-columns:repeat(4,minmax(0,1fr))}
  .role-dimensions>div{padding:0;text-align:center}
  .role-dimensions>div+div{border-color:#12324220}
  .role-dimensions svg{display:none}
  .role-dimensions dt{font-size:.79rem;color:var(--deep);opacity:.76}
  .role-dimensions dd{font-size:clamp(13px,4.05cqw,17px);margin-top:5px}
  .role-dimensions dd b{margin-right:0}
- .card-actions{order:4;justify-content:center;align-self:stretch;gap:9px;padding:22px 5.7% 19px}
+ .card-actions{order:2;justify-content:center;align-self:stretch;gap:9px;padding:20px 5.7%}
  .card-actions button{flex:1 0 auto;font-size:.94rem;min-height:46px;padding:10px;gap:6px}
  .card-actions button svg{width:18px;height:18px}
- .card-actions .download-status,.card-actions small{padding-left:0;text-align:center;font-size:.73rem}
+ .card-actions small{padding-left:0;text-align:center;font-size:.73rem}
  #dialogContent .id-line{padding-right:62px}
 }
 @media(max-width:750px){
@@ -431,7 +429,6 @@ body:has(#home:not([hidden])) .nav{border:0;color:#173d36}
 .side-actions button{min-height:44px;display:flex;align-items:center;gap:.28em;color:#36564e;font-size:clamp(.92rem,1.15vw,1.05rem);font-weight:600}
 #full svg{width:.93em;height:.93em}
 #invite{order:2}
-#shareStatus:not(:empty){display:block;text-align:center;margin-top:14px;font-size:.92rem}
 .sneak{display:grid;grid-template-columns:24% 1fr;gap:1.5%;align-items:center;
  margin:0 auto;background:#fff;border:1px solid #163f3019;box-shadow:0 7px 24px #19322605;border-radius:26px;padding:22px 2.35%}
 .tease h2{font-size:clamp(1.09rem,1.55vw,1.48rem);-webkit-text-stroke:.016em}
@@ -457,10 +454,6 @@ dialog:has(.steps){width:min(92%,540px)}
 #dialogContent .steps{padding:0;list-style:none;counter-reset:guide;margin:0}
 .steps li{counter-increment:guide;display:grid;align-items:baseline;gap:.65em;margin:12px 0;line-height:1.55;grid-template-columns:auto 1fr;text-wrap:pretty}
 .steps li:before{content:counter(guide);flex:none;color:#00664e;background:#ddf6e9;text-align:center;line-height:1.7;width:1.7em;border-radius:50%;font-size:.93em;font-weight:750}
-.invite-image{width:min(100%,372px);margin:0 auto;border-radius:15px}
-.invite-note{font-size:.92rem;margin-top:15px;text-align:center;color:var(--muted)}
-.invite-file{display:block;margin:13px auto 0}
-.invite-address{font-size:1rem;width:100%;border:1px solid #bdcec9;border-radius:10px;padding:10px;color:#1b3430}
 @media(max-width:1000px) and (min-width:801px){
  .pitch h1{font-size:6.55vw}
  .launch{width:100%}
@@ -580,6 +573,64 @@ dialog:has(.author) .close{margin-bottom:-46px}
  .follow-tip{margin:8px 0}
 }
 
+/* 导航里的关注入口与首页的黄色笔触呼应。 */
+#followTop{justify-content:center;gap:.35em;color:#143d34;background:#ffda60;min-height:40px;border-radius:24px;font-weight:750;padding:0 1em}
+#followTop svg{display:block;fill:none;width:1em;height:1em;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+#followTop:hover{background:#ffcf33}
+#followTop:active{transform:translateY(1px)}
+@media(max-width:800px){
+ #followTop{min-height:36px;padding:0 .78em;gap:.26em}
+ nav .text{font-size:clamp(13px,3.85vw,16px)}
+}
+@media(max-width:538px){
+ nav:has(#followTop:not([hidden])) .nav-prefix,nav .catalog-link svg{display:none}
+ .nav:has(#followTop:not([hidden])){width:92%}
+}
+@media(max-width:355px){
+ #followTop{min-height:34px;padding:0 .65em}
+ nav{gap:10px}
+}
+
+/* 固定预览操作区，长图在中间单独滚动。 */
+#imageDialog{width:min(92%,470px);max-height:92vh;max-height:92dvh;color:#113b33;overflow:hidden;border-radius:22px}
+#imageDialog.long-image{width:min(94%,534px)}
+#imageDialog[open]{display:flex;flex-direction:column}
+.image-header{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 21px;flex:none}
+#imageTitle{margin:0 auto 0 0;font-size:1.2rem;line-height:1.4}
+#copyLink{font-size:.9rem;font-weight:650;color:#00765a;min-height:40px}
+#copyLink:hover{text-decoration:underline;text-underline-offset:4px}
+#closeImage{display:grid;place-items:center;font:400 1.8rem/1 var(--latin);width:40px;height:40px;border-radius:50%;background:#f1f5f2}
+#closeImage:hover{background:#e3efea}
+#closeImage:focus-visible{outline-width:2px;outline-offset:-2px}
+#imageWindow{min-height:0;overflow:auto;overscroll-behavior:contain;background:#f3f5f3;border-block:1px solid #173f3512;scrollbar-width:thin;position:relative}
+#imageWindow:focus-visible{outline-offset:-3px;outline:2px solid var(--brand)}
+#imageLoading{font-size:.94rem;line-height:1.6;padding:70px 10px;text-align:center;color:#35554a}
+#imagePreview{width:100%;height:auto;display:block;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+#imageDialog:not(.long-image) #imagePreview{max-height:calc(92vh - 174px);max-height:max(250px,calc(92dvh - 174px));object-fit:contain}
+.image-tools{padding:0 20px 18px;text-align:center;flex:none}
+.image-tools:has(#imageHint:empty){padding-block:8px}
+#imageHint{font-size:.85rem;color:#52675e;line-height:1.5;margin:12px 0;text-wrap:balance}
+#imageHint:empty{margin:0}
+#shareAddress{font-size:16px;width:100%;padding:9px;border:1px solid #c8d6da;border-radius:9px;margin-bottom:12px}
+.image-actions{display:flex;gap:12px;justify-content:center}
+.image-actions>*{display:flex;align-items:center;justify-content:center;min-width:0;flex:1;padding:10px 4px;font-size:1rem;border-radius:14px}
+.image-actions .outline{color:#135043;border-color:#aec8bf}
+.image-actions button:disabled{opacity:.6;cursor:wait}
+@media(max-width:500px){
+ #imageDialog,#imageDialog.long-image{width:93%;max-width:calc(100% - 18px);border-radius:19px}
+ .image-header{padding:7px 8px 7px 16px;gap:9px}
+ #imageTitle{font-size:1.06rem}
+ #copyLink{font-size:.84rem}
+ .image-tools{padding:0 14px 15px}
+ .image-actions{gap:9px}
+ #imageHint{font-size:.8rem;margin:10px 0}
+}
+@media(max-height:490px){
+ .image-header{padding-block:3px}
+ .image-tools{padding-bottom:9px}
+ #imageHint{margin:5px auto}
+}
+
 </style>
 </head>
 <body>
@@ -589,8 +640,11 @@ dialog:has(.author) .close{margin-bottom:-46px}
     <span>AI-<span class="brand-tail">MBTI</span></span>
   </a>
   <nav aria-label="主导航">
-    <button type="button" id="guideButton" class="text">测试说明</button>
-    <a href="#atlas" class="catalog-link"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.6" height="7.6" rx="1.7"/><rect x="13.4" y="3" width="7.6" height="7.6" rx="1.7"/><rect x="3" y="13.4" width="7.6" height="7.6" rx="1.7"/><rect x="13.4" y="13.4" width="7.6" height="7.6" rx="1.7"/></svg>16 型图鉴</a>
+    <button type="button" id="guideButton" class="text" aria-label="测试说明"><span><span class="nav-prefix">测试</span>说明</span></button>
+    <a href="#atlas" class="catalog-link" aria-label="16 型图鉴"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.6" height="7.6" rx="1.7"/><rect x="13.4" y="3" width="7.6" height="7.6" rx="1.7"/><rect x="3" y="13.4" width="7.6" height="7.6" rx="1.7"/><rect x="13.4" y="13.4" width="7.6" height="7.6" rx="1.7"/></svg><span><span class="nav-prefix">16 型</span>图鉴</span></a>
+    <button type="button" id="followTop" aria-haspopup="dialog" aria-controls="dialog">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg>关注作者
+    </button>
   </nav>
 </header>
 <main class="frame">
@@ -621,9 +675,8 @@ dialog:has(.author) .close{margin-bottom:-46px}
         <div id="resume" hidden></div>
         <div class="side-actions">
           <button id="full" type="button">48 题完整测试<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-          <button id="invite" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 18-7-6 18-4-8-8-3Zm8 3L21 3"/></svg>发给同事</button>
+          <button id="invite" type="button" aria-haspopup="dialog" aria-controls="imageDialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 18-7-6 18-4-8-8-3Zm8 3L21 3"/></svg>生成分享图</button>
         </div>
-        <span id="shareStatus" role="status"></span>
       </div>
     </div>
     <section class="sneak" aria-labelledby="peekHeading">
@@ -679,6 +732,26 @@ dialog:has(.author) .close{margin-bottom:-46px}
 <dialog id="dialog" aria-labelledby="dialogTitle">
   <button class="close" type="button" aria-label="关闭">×</button>
   <div id="dialogContent"></div>
+</dialog>
+<dialog id="imageDialog" aria-labelledby="imageTitle" aria-describedby="imageHint">
+  <div class="image-header">
+    <h2 id="imageTitle">分享图片</h2>
+    <button type="button" id="copyLink">复制链接</button>
+    <button type="button" id="closeImage" aria-label="关闭图片预览" autofocus>×</button>
+  </div>
+  <div id="imageWindow" tabindex="0" role="region" aria-label="图片预览">
+    <p id="imageLoading" role="status">正在生成图片…</p>
+    <img id="imagePreview" hidden alt="">
+  </div>
+  <div class="image-tools">
+    <p id="imageHint" role="status"></p>
+    <input id="shareAddress" aria-label="复制分享链接" readonly hidden>
+    <div class="image-actions">
+      <a class="primary" id="saveImage" hidden>下载图片</a>
+      <button type="button" id="sendImage" class="primary" hidden>分享图片</button>
+      <button type="button" id="retryImage" class="primary" hidden>重新生成</button>
+    </div>
+  </div>
 </dialog>
 <noscript>请在浏览器中开启 JavaScript 后作答。</noscript>
 <script>
@@ -3394,26 +3467,108 @@ window.NODE_CARD_LINK = code => {
   const u=new URL(preview?"https://zhaoran-ai.github.io/ai-jobmbti/":location.href);
   u.username=u.password=u.search="";
   u.pathname=u.pathname.replace(/\/index\.html$/i,"/");
-  u.hash="card/"+code;
+  u.hash=code?"card/"+code:"";
   return {url:u.href,preview,lan};
 };
 
-// The poster and its standalone 3:4 cover use the same role and original wording.
-window.NODE_POSTER = async (src,code,scores=null,cover=false) => {
+(() => {
+"use strict";
+// 让较旧的手机浏览器也能画圆角，并且在导出后立即释放画布。
+function roundBox(ctx,x,y,w,h,r,color){
+  ctx.fillStyle=color;
+  if(!r){ctx.fillRect(x,y,w,h);return;}
+  ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);
+  else{
+    r=Math.min(r,w/2,h/2);
+    ctx.moveTo(x+r,y);
+    ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);
+    ctx.closePath();
+  }
+  ctx.fill();
+}
+function loadArt(src){
+  return new Promise((resolve,reject)=>{
+    const img=new Image();
+    img.onload=()=>resolve(img);
+    img.onerror=()=>reject(Error("图片未加载"));
+    img.src=src;
+  });
+}
+function makePNG(canvas){
+  return new Promise((resolve,reject)=>{
+    canvas.toBlob(blob=>blob?.size?resolve(blob):reject(Error("图片导出失败")),"image/png");
+  });
+}
+function drawQR(ctx,url,cx,cy,width){
+  const qr=window.qrcode(0,"M");qr.addData(url,"Byte");qr.make();
+  const count=qr.getModuleCount(),unit=Math.max(1,Math.floor(width/count)),size=count*unit;
+  const x=Math.round(cx-size/2),y=Math.round(cy-size/2);
+  roundBox(ctx,x-4*unit,y-4*unit,size+8*unit,size+8*unit,17,"#fff");
+  ctx.fillStyle="#101b23";
+  for(let i=0;i<count;i++)for(let j=0;j<count;j++){
+    if(qr.isDark(i,j))ctx.fillRect(x+j*unit,y+i*unit,unit,unit);
+  }
+}
+
+// 首页的二维码只指向测试入口。使用现有的邀请图主视觉，底部单独排版扫码区。
+window.NODE_INVITE=async(src,url)=>{
+  const [art]=await Promise.all([loadArt(src),document.fonts?.ready]);
+  const canvas=document.createElement("canvas");
+  canvas.width=1080;canvas.height=1440;
+  try{
+    const ctx=canvas.getContext("2d");
+    ctx.fillStyle="#fffdf6";ctx.fillRect(0,0,1080,1440);
+    ctx.drawImage(art,0,0,1080,1194,0,0,1080,1194);
+    roundBox(ctx,74,1200,684,224,32,"#103b34");
+    roundBox(ctx,782,1200,224,224,22,"#bfcec8");
+    roundBox(ctx,784,1202,220,220,20,"white");
+    ctx.fillStyle="#ffda60";
+    ctx.font='800 58px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText("扫码测测你的岗位",118,1301,495);
+    ctx.fillStyle="#fffdf6";
+    ctx.font='600 36px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText("16 题快测   ·   约 1 分钟",121,1371,520);
+    ctx.strokeStyle="#ffda60";ctx.lineCap="round";ctx.lineJoin="round";ctx.lineWidth=9;
+    ctx.beginPath();ctx.moveTo(633,1312);ctx.lineTo(707,1312);
+    ctx.moveTo(679,1284);ctx.lineTo(707,1312);ctx.lineTo(679,1340);ctx.stroke();
+    drawQR(ctx,url,894,1312,175);
+    return await makePNG(canvas);
+  }finally{canvas.width=canvas.height=1;}
+};
+
+// 长图与封面使用原有文字和角色。若设备分配不了大画布，按相同比例绘制小一档。
+window.NODE_POSTER=async(src,code,scores=null,cover=false)=>{
+  const [art,stage,mark]=await Promise.all([
+    loadArt(src),loadArt(window.NODE_STAGE(code)),
+    loadArt(document.getElementById("brandMark").src),document.fonts?.ready
+  ]);
+  try{return await render(1);}
+  catch(error){
+    if(cover)throw error;
+    return render(.625);
+  }
+  async function render(scale){
+    const canvas=document.createElement("canvas");
+    try{
+      canvas.width=Math.round(1200*scale);
+      const ctx=canvas.getContext("2d");
+      paint(ctx,scale);
+      return await makePNG(canvas);
+    }finally{canvas.width=canvas.height=1;}
+  }
+  function paint(ctx,scale){
+  const canvas=ctx.canvas;
   const p=window.NODE_PROFILE(code), headings=window.NODE_SECTIONS;
   const hidden=window.NODE_SPECIAL(code);
   const {url,lan}=window.NODE_CARD_LINK(code);
   const {ink,deep,tint,light,bright}=window.NODE_PALETTES[window.NODE_PALETTE_KEY(code)];
-  const art=new Image(),stage=new Image(),mark=document.getElementById("brandMark");
-  art.src=src;stage.src=window.NODE_STAGE(code);
-  await Promise.all([art.decode(),stage.decode(),mark.decode(),document.fonts.ready]);
-  const canvas=document.createElement("canvas"), ctx=canvas.getContext("2d");
   const sans='"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif';
   const latin='"Avenir Next","Arial Black",Arial,sans-serif';
   const body="#263745",mute="#536372";
-  canvas.width=1200;
   function rect(x,y,w,h,r,c){
-    ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();
+    roundBox(ctx,x,y,w,h,r,c);
   }
   function font(size,weight=400,family=sans){
     ctx.font=weight+" "+size+"px "+family;
@@ -3433,16 +3588,6 @@ window.NODE_POSTER = async (src,code,scores=null,cover=false) => {
       ctx.strokeStyle=c;ctx.lineCap=ctx.lineJoin="round";ctx.lineWidth=stroke;ctx.stroke(path);
     }else{ctx.fillStyle=c;ctx.fill(path)}
     ctx.restore();
-  }
-  function drawQR(cx,cy,width){
-    const qr=window.qrcode(0,"M");qr.addData(url,"Byte");qr.make();
-    const count=qr.getModuleCount(),unit=Math.max(1,Math.floor(width/count)),size=count*unit;
-    const x=Math.round(cx-size/2),y=Math.round(cy-size/2);
-    rect(x-4*unit,y-4*unit,size+8*unit,size+8*unit,17,"#fff");
-    ctx.fillStyle="#101b23";
-    for(let i=0;i<count;i++)for(let j=0;j<count;j++){
-      if(qr.isDark(i,j))ctx.fillRect(x+j*unit,y+i*unit,unit,unit);
-    }
   }
   // Keep western words, punctuation and short clauses intact when possible.
   function wrap(text,limit,sz,weight=400,jobs=false){
@@ -3498,9 +3643,11 @@ window.NODE_POSTER = async (src,code,scores=null,cover=false) => {
   let insert=top+(tie?107:28);
   for(const item of items){item.y=insert;insert+=item.height}
   const statsY=insert+2, footer=cover?top:statsY+778;
-  canvas.height=cover?1600:footer+316;
+  const height=cover?1600:footer+316;
+  canvas.height=Math.ceil(height*scale);
+  ctx.scale(scale,scale);
   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
-  rect(0,0,1200,canvas.height,0,"#fff");
+  rect(0,0,1200,height,0,"#fff");
   const bg=ctx.createLinearGradient(1100,0,270,top);
   bg.addColorStop(0,bright);bg.addColorStop(.53,tint);bg.addColorStop(1,light);
   rect(0,0,1200,top,0,bg);
@@ -3566,12 +3713,13 @@ window.NODE_POSTER = async (src,code,scores=null,cover=false) => {
     rect(65,footer,1070,2,1,"#dfe7e9");
   }
   const f=footer+(cover?0:10);
-  drawQR(1009,f+148,244);
+  drawQR(ctx,url,1009,f+148,244);
   type("AI-MBTI",68,f+75,61,900,deep,742,"left",latin,1.5);
   type(lan?"同一局域网内扫码查看角色":"扫码测测你的岗位 AI 含量",70,f+154,39,660,ink,760);
   type(cover?(tie||"16 道题，领一份打工人自救指南"):"趣味解读，数字与预测并非实测结论，不构成用人建议。",70,f+227,cover?31:28,520,mute,769);
-  return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error("无法生成卡片")),"image/png"));
+  }
 };
+})();
 
 </script>
 <script>
@@ -3583,7 +3731,7 @@ window.initFooter = function initFooter(modal) {
     {key:"xiaohongshu",label:"小红书",app:"小红书",name:"昭然",id:"95943629674",url:"https://xhslink.com/m/4zIyHazoIQc"},
     {key:"channels",label:"视频号",app:"微信",name:"昭然 AI"}
   ];
-  get("followAuthor").onclick=()=>{
+  get("followTop").onclick=get("followAuthor").onclick=()=>{
     modal(`<div class="author">
       <h2 id="dialogTitle">关注作者</h2>
       <div class="networks" role="group" aria-label="选择平台">
@@ -3686,6 +3834,126 @@ window.initFooter = function initFooter(modal) {
 
 </script>
 <script>
+(() => {
+  "use strict";
+  const get=id=>document.getElementById(id);
+  const dialog=get("imageDialog"), preview=get("imagePreview"), loading=get("imageLoading");
+  const save=get("saveImage"), send=get("sendImage"), retry=get("retryImage");
+  const hint=get("imageHint"), copy=get("copyLink"), address=get("shareAddress");
+  let generation=0, objectURL="";
+  function reset(){
+    generation++;
+    preview.hidden=save.hidden=send.hidden=retry.hidden=address.hidden=true;
+    preview.removeAttribute("src");
+    save.removeAttribute("href");
+    send.onclick=retry.onclick=copy.onclick=null;
+    send.disabled=false;
+    if(objectURL)URL.revokeObjectURL(objectURL);
+    objectURL="";
+  }
+  get("closeImage").onclick=()=>dialog.close();
+  dialog.onclick=event=>{if(event.target===dialog)dialog.close()};
+  dialog.addEventListener("close",()=>{if(!dialog.open)reset()});
+  address.onclick=()=>address.select();
+  function inlineImage(blob){
+    return new Promise((resolve,reject)=>{
+      const reader=new FileReader();
+      reader.onload=()=>resolve(reader.result);
+      reader.onerror=()=>reject(reader.error);
+      reader.readAsDataURL(blob);
+    });
+  }
+  // 预先准备文件，第二次点击时直接唤起系统面板，避免生成耗时导致分享权限失效。
+  function filePayload(blob,filename){
+    try{
+      if(!navigator.share || !navigator.canShare || typeof File!=="function")return null;
+      const data={files:[new File([blob],filename,{type:blob.type})]};
+      if(navigator.canShare(data))return data;
+    }catch{}
+    return null;
+  }
+  function canCopyPNG(){
+    return !!navigator.clipboard?.write && typeof ClipboardItem==="function" &&
+      (!ClipboardItem.supports || ClipboardItem.supports("image/png"));
+  }
+  window.showShareImage=async options=>{
+    reset();
+    const id=generation, active=()=>dialog.open && id===generation;
+    const {title,alt,filename,url,long,render}=options;
+    const touch=matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints>0;
+    get("imageTitle").textContent=title;
+    dialog.classList.toggle("long-image",!!long);
+    loading.hidden=false;
+    loading.textContent="正在生成"+title+"…";
+    copy.textContent="复制链接";
+    hint.textContent="";
+    copy.onclick=async()=>{
+      try{
+        await navigator.clipboard.writeText(url);
+        if(active())copy.textContent="已复制";
+      }catch{
+        if(!active())return;
+        address.value=url;address.hidden=false;
+        address.focus();address.select();
+        copy.textContent="手动复制";
+      }
+    };
+    if(!dialog.open)dialog.showModal();
+    try{
+      if(window.localResources)await window.localResources;
+      if(!active())return;
+      const png=await render();
+      if(!active())return;
+      objectURL=URL.createObjectURL(png);
+      // 手机直接显示 PNG 内容，便于在支持长按存图的浏览器中保存。
+      const src=touch?await inlineImage(png).catch(()=>objectURL):objectURL;
+      if(!active())return;
+      preview.alt=alt;
+      preview.src=src;
+      preview.hidden=false;
+      loading.hidden=true;
+      get("imageWindow").scrollTop=0;
+      const payload=filePayload(png,filename);
+      const canCopy=!payload && canCopyPNG();
+      save.download=filename;
+      save.href=objectURL;
+      save.className=payload?"outline":"primary";
+      save.hidden=false;
+      const fallback=touch?"长按图片可保存，也可直接下载。":"可下载图片，或右键另存为。";
+      const instructions=(long?(touch?"上下滑动查看长图，":"滚动查看长图，"):"")+
+        (touch?"长按图片可保存":"右键可另存图片");
+      hint.textContent=instructions;
+      if(payload || canCopy){
+        send.className=payload?"primary":"outline";
+        send.textContent=payload?"分享图片":"复制图片";
+        send.hidden=false;
+        send.onclick=async()=>{
+          send.disabled=true;
+          try{
+            if(payload){
+              await navigator.share(payload);
+              if(active())hint.textContent=instructions;
+            }else{
+              await navigator.clipboard.write([new ClipboardItem({"image/png":png})]);
+              if(active())hint.textContent="图片已复制，可以粘贴到聊天窗口。";
+            }
+          }catch(error){
+            if(active())hint.textContent=error.name==="AbortError"?instructions:fallback;
+          }finally{if(active())send.disabled=false;}
+        };
+      }
+    }catch{
+      if(!active())return;
+      loading.hidden=false;
+      loading.textContent="图片生成失败，点下方按钮重试。";
+      retry.hidden=false;
+      retry.onclick=()=>window.showShareImage(options);
+    }
+  };
+})();
+
+</script>
+<script>
 if(location.protocol==="file:"){const art=document.createElement("script");art.src="_offline.js";window.localResources=new Promise(resolve=>{art.onload=art.onerror=resolve});document.head.append(art);}
 (() => {
   "use strict";
@@ -3726,11 +3994,13 @@ if(location.protocol==="file:"){const art=document.createElement("script");art.s
     else location.hash=id;
   }
   function show(id){
+    if (get("imageDialog").open) get("imageDialog").close();
     if (get("dialog").open) get("dialog").close();
     clearTimeout(timer);
     timer=null;
     page=id;
-    get("siteFooter").hidden=id==="quiz" || id==="review";
+    get("siteFooter").hidden=get("followTop").hidden=id==="quiz" || id==="review";
+    get("followAuthor").hidden=id==="home";
     document.querySelectorAll("main>section").forEach(section=>{section.hidden=section.id!==id});
     window.scrollTo(0,0);
   }
@@ -3892,12 +4162,11 @@ if(location.protocol==="file:"){const art=document.createElement("script");art.s
   function shareControl(code){
     const {preview,lan}=window.NODE_CARD_LINK(code);
     return `<div class="card-actions">
-      <button class="card-main" type="button" data-share="${code}">
-        ${icon("M12 15V2m-5 5 5-5 5 5M5 10H4a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-1")}分享长图</button>
-      <button class="card-cover" type="button" data-share="${code}" data-format="cover">
-        ${icon("M4 8V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8ZM4 17l6-6 4 4 2-2 4 4M15 7.8a1.3 1.3 0 1 1-2.6 0 1.3 1.3 0 1 1 2.6 0Z")}保存封面</button>
+      <button class="card-main" type="button" aria-haspopup="dialog" aria-controls="imageDialog" data-share="${code}">
+        ${icon("M12 15V2m-5 5 5-5 5 5M5 10H4a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-1")}生成长图</button>
+      <button class="card-cover" type="button" aria-haspopup="dialog" aria-controls="imageDialog" data-share="${code}" data-format="cover">
+        ${icon("M4 8V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8ZM4 17l6-6 4 4 2-2 4 4M15 7.8a1.3 1.3 0 1 1-2.6 0 1.3 1.3 0 1 1 2.6 0Z")}生成封面</button>
       ${preview?"<small>本地预览 · 扫码打开线上图鉴</small>":lan?"<small>二维码仅限同一局域网使用</small>":""}
-      <div class="download-status" role="status"></div>
     </div>`;
   }
   function profileIntro(code,context){
@@ -3969,50 +4238,22 @@ if(location.protocol==="file:"){const art=document.createElement("script");art.s
       ${roleCard(code,"card")}`;
     get("tryQuick").onclick=()=>start("quick");
   }
-  function download(blob,name){
-    const url=URL.createObjectURL(blob), a=document.createElement("a");
-    a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),60000);
-  }
-  document.addEventListener("click",async event=>{
+  const mainTitle=document.title;
+  document.addEventListener("click",event=>{
     const button=event.target.closest("[data-share]");
-    if(!button||button.disabled)return;
-    const code=button.dataset.share,p=profileFor(code);
-    const message=button.parentElement.querySelector(".download-status");
+    if(!button || button.disabled)return;
+    const code=button.dataset.share;
     const personal=button.closest("#report") && finished();
     const values=personal?score(state.answers).percentages:null;
     const cover=button.dataset.format==="cover";
     const title=cover?"角色封面":"诊断长图";
-    const filename=mainTitle+"-"+code+"-"+p.name+"-"+title+".png";
-    button.disabled=true;
-    message.textContent="正在生成"+title+"…";
-    try{
-      if(window.localResources)await window.localResources;
-      const png=await window.NODE_POSTER(picture(code),code,values,cover);
-      // Only the PNG is shared. Its QR contains a role code, never the current session.
-      if(!cover && navigator.share && navigator.canShare && typeof File==="function" && navigator.maxTouchPoints>0){
-        try{
-          const payload={files:[new File([png],filename,{type:"image/png"})]};
-          if(navigator.canShare(payload)){
-            await navigator.share(payload);
-            message.textContent="";
-            return;
-          }
-        }catch(error){
-          if(error.name==="AbortError"){message.textContent="";return;}
-        }
-      }
-      if(navigator.maxTouchPoints>0){
-        const imageURL=URL.createObjectURL(png);
-        modal(`<h2 id="dialogTitle">长按保存${title}</h2><img class="share-preview" src="${imageURL}" alt="${p.name}${title}">`);
-        get("dialog").addEventListener("close",()=>URL.revokeObjectURL(imageURL),{once:true});
-        message.textContent="";
-      }else{
-        download(png,filename);
-        message.textContent="已生成带二维码的"+title;
-      }
-    }catch{message.textContent=title+"生成失败，请重试。";}
-    finally{button.disabled=false;}
+    const name=profileFor(code).name;
+    window.showShareImage({
+      title,alt:name+" · "+title,filename:mainTitle+"-"+code+"-"+name+"-"+title+".png",
+      url:window.NODE_CARD_LINK(code).url,
+      long:!cover,
+      render:()=>window.NODE_POSTER(picture(code),code,values,cover)
+    });
   });
   function openProfile(code){modal(roleCard(code,"dialog"));}
   const filters=get("filters");
@@ -4084,49 +4325,12 @@ if(location.protocol==="file:"){const art=document.createElement("script");art.s
 
   }
 
-  const mainTitle=document.title;
-  // 首页只分享干净的入口，离线时提供可保存的宣传图。
-  const invite=get("invite");
-  const offline=window.NODE_CARD_LINK("IDRS").preview;
-  if(offline) invite.lastChild.textContent="保存宣传图";
-  invite.onclick=async()=>{
-    const status=get("shareStatus");
-    status.textContent="";
-    if(offline){
-      if(window.localResources)await window.localResources;
-      const src=window.INVITE_COVER || "images/invite.jpg";
-      modal(`<h2 id="dialogTitle">保存宣传图</h2>
-        <img class="invite-image" alt="AI-MBTI，宣传封面" src="${src}">
-        <p class="invite-note">可长按保存。<a href="https://zhaoran-ai.github.io/ai-jobmbti/" target="_blank" rel="noopener">打开线上测试</a></p>
-        <a class="primary invite-file" download="${mainTitle}.jpg" href="${src}">下载封面</a>`);
-      if(window.INVITE_COVER){
-        get("dialog").querySelector(".invite-file").onclick=event=>{
-          event.preventDefault();
-          const bytes=Uint8Array.from(atob(src.split(",")[1]),ch=>ch.charCodeAt(0));
-          download(new Blob([bytes],{type:"image/jpeg"}),mainTitle+".jpg");
-        };
-      }
-      return;
-    }
-    const entry=new URL(location.href);
-    entry.username=entry.password=entry.hash=entry.search="";
-    entry.pathname=entry.pathname.replace(/\/index\.html$/i,"/");
-    const url=entry.href;
-    if(navigator.share){
-      try{
-        await navigator.share({title:mainTitle,text:"来测测你的岗位 MBTI，看看这份工作的 AI 含量有多高。",url});
-        return;
-      }catch(error){if(error.name==="AbortError")return;}
-    }
-    try{
-      await navigator.clipboard.writeText(url);
-      status.textContent="测试链接已复制，发给同事一起测吧。";
-    }catch{
-      modal(`<h2 id="dialogTitle">发给同事</h2><p>复制测试链接，邀请同事一起测。</p>
-        <input class="invite-address" aria-label="测试链接" readonly>`);
-      const field=get("dialog").querySelector("input");
-      field.value=url;field.focus();field.select();field.onclick=()=>field.select();
-    }
+  get("invite").onclick=()=>{
+    const url=window.NODE_CARD_LINK("").url;
+    window.showShareImage({
+      title:"测试邀请海报",alt:"AI-MBTI，扫码测测你的工作岗位 AI 含量",filename:mainTitle+"-邀请海报.png",
+      url,render:()=>window.NODE_INVITE(window.INVITE_COVER || "images/invite.jpg",url)
+    });
   };
   const peeks=get("peeks");
   peeks.innerHTML=["IDRS","IDHS","CTRA","CTHA"].map(code=>
