@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#fffdf6">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHBhdGggZD0iTTM2IDI4IDQ3IDNtLTQgMjZMNjAgOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjE2YTM2IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik02IDMxQzcgMjMgMTEgMTggMTggMThjMy0xMCAxNy0xMiAyMy00IDEwLTEgMTYgNyAxNiAxN1oiIGZpbGw9IiNmZmZkZjIiIHN0cm9rZT0iIzEwMmYyYyIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgPHBhdGggZD0iTTUgMzBoNTRjMCAxMi03IDIxLTE3IDI0bDEgNUgyMWwxLTVDMTIgNTEgNSA0MiA1IDMwWiIgZmlsbD0iIzAxODU2MyIgc3Ryb2tlPSIjMTAyZjJjIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNNCAzMGg1NiIgc3Ryb2tlPSIjMTAyZjJjIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0yNSAzOXY0bTE0LTR2NCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik04IDMgMTAgOWw2IDItNiAyLTIgNi0yLTYtNi0yIDYtMloiIGZpbGw9IiNmOWFkMjIiLz4KPC9zdmc+Cg==">
-  <title>AI抢饭碗测一测</title>
-  <meta name="description" content="16 道题，看看 AI 最先接手哪部分工作，领一份打工人自救指南。免登录，答完就看结果。">
+  <title>AI-MBTI</title>
+  <meta name="description" content="来测测你的岗位 MBTI，看看工作岗位的 AI 含量有多高。16 道题，找出 AI 能接手的活，领一份打工人自救指南。">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://zhaoran-ai.github.io/ai-qiangfanwan16/">
   <meta property="og:url" content="https://zhaoran-ai.github.io/ai-qiangfanwan16/">
-  <meta property="og:site_name" content="AI抢饭碗测一测">
+  <meta property="og:site_name" content="AI-MBTI">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:title" content="AI抢饭碗测一测">
-  <meta property="og:description" content="16 道题，测出你的工作人格。哪些活 AI 能接手？你靠什么保住饭碗？">
-  <meta property="og:image" content="https://zhaoran-ai.github.io/ai-qiangfanwan16/share.jpg">
+  <meta property="og:title" content="AI-MBTI">
+  <meta property="og:description" content="你的工作岗位，AI 含量多高？来测测岗位版 MBTI，看看哪些活 AI 能接手。">
+  <meta property="og:image" content="https://zhaoran-ai.github.io/ai-qiangfanwan16/share.jpg?v=ai-mbti">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="一位上班族正在和 AI 机器人争夺一碗饭">
@@ -237,6 +237,9 @@ body:has(#card:not([hidden])),body:has(#report:not([hidden])){background:#f5f7f8
 .result-top>span{display:flex;align-items:center;gap:5px;line-height:1.4;letter-spacing:0;color:#607477;font-family:inherit;font-size:.91rem;font-weight:550}
 .result-top svg{background:var(--brand);border-radius:50%;color:#fff;width:16px;height:16px;stroke-width:3}
 .tie-note{font-size:.96rem;font-weight:500;margin:-6px 0 15px;color:var(--muted)}
+.half-note{margin:-4px 4px 16px;color:#335970;font-size:clamp(.9rem,2.5vw,1.06rem);line-height:1.65;text-wrap:balance}
+.half-note strong{color:#075d8c;white-space:nowrap}
+[data-palette="secret"] .serial{font-weight:750;font-size:.88rem}
 #dialogContent:has(.profile-hero){padding:0}
 dialog:has(.profile-hero){width:min(94%,940px);border-radius:26px;max-height:92dvh;background:#f5f7f8;scrollbar-width:thin}
 dialog:has(.profile-hero) .close{position:sticky;top:12px;margin:12px 13px -60px -50px;width:36px;height:36px;z-index:5;display:grid;place-items:center;color:#16232f;background:#ffffffec;box-shadow:0 3px 12px #11283914}
@@ -376,7 +379,8 @@ dialog:has(.profile-hero) .close{position:sticky;top:12px;margin:12px 13px -60px
 /* 首页与品牌 */
 .nav{height:82px;justify-content:space-between;border-bottom:1px solid var(--line)}
 .wordmark{color:#113a34;gap:8px;font-weight:900;letter-spacing:-.04em;font-size:1.57rem;line-height:1;white-space:nowrap;-webkit-text-stroke:.04em}
-.brand-tail{color:#00785a;font-weight:800;margin-left:.07em;-webkit-text-stroke:.02em}
+.wordmark>span{font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif;letter-spacing:-.035em;font-weight:950;transform:skew(-5deg);font-size:1.14em}
+.brand-tail{color:#00785a;-webkit-text-stroke:.025em}
 nav{gap:32px}
 nav a,nav button,.text{font-weight:650;font-size:1rem;gap:7px}
 nav a,nav button{min-height:44px}
@@ -394,12 +398,13 @@ body:has(#home:not([hidden])) .nav{border:0;color:#173d36}
 .pitch,.launch{position:relative;z-index:1;grid-column:1;padding-left:3.5%}
 .pitch{grid-row:1;align-self:end}
 .pitch h1{font-size:clamp(3.8rem,6.55vw,6rem);letter-spacing:-.014em;line-height:1.12;font-weight:950;
- transform:skewX(-6deg) rotate(-2.7deg);transform-origin:30% 70%;-webkit-text-stroke:.038em}
+ transform:skewX(-6deg) rotate(-2.7deg);transform-origin:30% 70%;-webkit-text-stroke:.022em}
 .pitch h1>span{display:block;position:relative;white-space:nowrap;width:max-content}
-.pitch .first{margin-left:.055em;z-index:1}
-.first b{margin-right:.06em;font:1000 1.15em/.9 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;-webkit-text-stroke:.019em}
+.pitch .first{font-size:.89em;margin-left:.055em;z-index:1}
+.second b{margin-right:-.07em;font:1000 1.13em/.9 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;-webkit-text-stroke:.019em}
 .shout{position:absolute;right:-.58em;top:-.19em;width:.59em;fill:#ff682e}
-.second{color:var(--leaf);font-size:1.1em;margin-top:.025em;letter-spacing:.025em}
+.second{color:var(--leaf);font-size:.91em;margin-top:.055em;letter-spacing:-.016em}
+.second i{font-style:normal;display:inline-block;margin-left:.02em;width:.69em}
 .second>span{position:relative}
 .second svg{position:absolute;left:-1%;width:106%;height:27%;bottom:0;fill:var(--gold);z-index:-1}
 .hook{font-size:clamp(1.11rem,1.58vw,1.41rem);color:#324d46;font-weight:520;line-height:1.58;margin-top:clamp(24px,2.5vw,36px)}
@@ -456,7 +461,7 @@ dialog:has(.steps){width:min(92%,540px)}
 .invite-file{display:block;margin:13px auto 0}
 .invite-address{font-size:1rem;width:100%;border:1px solid #bdcec9;border-radius:10px;padding:10px;color:#1b3430}
 @media(max-width:1000px) and (min-width:801px){
- .pitch h1{font-size:7.05vw}
+ .pitch h1{font-size:6.55vw}
  .launch{width:100%}
  .splash{padding:40px 0}
  #quick{padding:0 6%}
@@ -524,9 +529,9 @@ dialog:has(.steps){width:min(92%,540px)}
 </head>
 <body>
 <header class="frame nav">
-  <a href="#home" class="wordmark" aria-label="AI抢饭碗测一测，返回首页">
+  <a href="#home" class="wordmark" aria-label="AI-MBTI，返回首页">
     <img id="brandMark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHBhdGggZD0iTTM2IDI4IDQ3IDNtLTQgMjZMNjAgOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjE2YTM2IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik02IDMxQzcgMjMgMTEgMTggMTggMThjMy0xMCAxNy0xMiAyMy00IDEwLTEgMTYgNyAxNiAxN1oiIGZpbGw9IiNmZmZkZjIiIHN0cm9rZT0iIzEwMmYyYyIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgPHBhdGggZD0iTTUgMzBoNTRjMCAxMi03IDIxLTE3IDI0bDEgNUgyMWwxLTVDMTIgNTEgNSA0MiA1IDMwWiIgZmlsbD0iIzAxODU2MyIgc3Ryb2tlPSIjMTAyZjJjIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNNCAzMGg1NiIgc3Ryb2tlPSIjMTAyZjJjIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0yNSAzOXY0bTE0LTR2NCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik04IDMgMTAgOWw2IDItNiAyLTIgNi0yLTYtNi0yIDYtMloiIGZpbGw9IiNmOWFkMjIiLz4KPC9zdmc+Cg==" width="44" height="44" alt="">
-    <span>AI抢饭碗<span class="brand-tail">测一测</span></span>
+    <span>AI-<span class="brand-tail">MBTI</span></span>
   </a>
   <nav aria-label="主导航">
     <button type="button" id="guideButton" class="text">测试说明</button>
@@ -534,14 +539,14 @@ dialog:has(.steps){width:min(92%,540px)}
   </nav>
 </header>
 <main class="frame">
-  <section id="home" aria-label="AI抢饭碗测一测">
+  <section id="home" aria-label="AI-MBTI">
     <div class="splash">
       <div class="pitch">
-        <h1 aria-label="AI抢饭碗测一测">
-          <span class="first"><b>AI</b>抢饭碗<svg class="shout" aria-hidden="true" viewBox="0 0 62 62"><path d="m6 37 6-36 13 4-14 34ZM19 42l29-29 8 12-33 21ZM28 51l30-8 1 12-30 2Z"/></svg></span>
-          <span class="second"><span>测一测<svg aria-hidden="true" viewBox="0 0 400 35" preserveAspectRatio="none"><path d="M4 18Q185-3 399 5L385 17l14 5Q217 19 0 34Z"/></svg></span></span>
+        <h1 aria-label="你的工作岗位，AI 含量多高？">
+          <span class="first">你的工作岗位<svg class="shout" aria-hidden="true" viewBox="0 0 62 62"><path d="m6 37 6-36 13 4-14 34ZM19 42l29-29 8 12-33 21ZM28 51l30-8 1 12-30 2Z"/></svg></span>
+          <span class="second"><span><b>AI</b> 含量多高<svg aria-hidden="true" viewBox="0 0 400 35" preserveAspectRatio="none"><path d="M4 18Q185-3 399 5L385 17l14 5Q217 19 0 34Z"/></svg></span><i>？</i></span>
         </h1>
-        <p class="hook">测出工作人格，<br>领一份<span>打工人自救指南</span>。</p>
+        <p class="hook">来测测<span>岗位版 MBTI</span>，<br>看看哪些活 AI 能接手。</p>
       </div>
       <figure class="duel">
         <div class="sun"></div>
@@ -573,7 +578,7 @@ dialog:has(.steps){width:min(92%,540px)}
       </div>
       <div id="peeks"></div>
     </section>
-    <p class="disclaimer">免登录 · 答案不上传 · 趣味测试，仅供参考</p>
+    <p class="disclaimer">免登录 · 答案不上传 · 独立趣味测试，仅供参考</p>
   </section>
   <section id="quiz" class="sub" hidden>
     <div class="bar"><b id="modeLabel"></b><span id="questionCount"></span></div>
@@ -618,6 +623,19 @@ window.NODE_SECTIONS = {
   "rescue": "打工人自救",
   "action": "老板动刀建议"
 };
+
+// 独立保存彩蛋，常规图鉴和筛选仍然只展示 16 型。
+window.NODE_HIDDEN_PROFILE = {
+  name: "首席端水官",
+  headline: "唯一拿得准的事，就是每道题都拿不准",
+  alt: "一位领带飞起的上班族，正努力端平两杯水。",
+  diagnosis: "这份工作到底有多复杂，能让你一道题都拿不准？问能不能自己干，你说一半一半。问出了事谁负责，你还想一半一半。仔细一想也对，平时一半的事你做不了主，出了事，另一半也归你管。",
+  ai: "AI 试着替你写周报，五秒就填完了表格。看到最后一栏的“下周能按时交付吗”，它也卡住了。看完你这一整排答案，它默默删掉了“能”和“不能”，写下四个字——稳步推进。",
+  jobs: "跨部门项目协调、综合行政、运营主管、岗位说明书里专管“其他工作”的那个人",
+  rescue: "把“写周报”和“催八个人交周报”分开测。前一份可能五分钟就能交给 AI，后一份得先弄清楚，为什么八个人里有三个说自己不归你管。",
+  action: "建议先给岗位说明书动一刀。把最后那句“完成其他交办事项”展开写写。要是比前面十条加起来还长，恭喜，终于找到这个岗位的主营业务了。"
+};
+window.NODE_PROFILE = code => code===window.NODE_QUIZ.hiddenCode ? window.NODE_HIDDEN_PROFILE : window.NODE_PROFILES[code];
 
 window.NODE_PROFILES = {
   "IDRS": {
@@ -872,6 +890,7 @@ window.NODE_PROFILES = {
     return {id,axis,weight,cue,text,keyword,index};
   });
   const modes = {quick:{label:"快速测试",count:16},full:{label:"完整测试",count:48}};
+  const hiddenCode="5050";
   function score(answers) {
     if (!Array.isArray(answers) || !Object.values(modes).some(m=>m.count===answers.length))
       throw new TypeError("请完成所选版本的全部题目。");
@@ -883,11 +902,13 @@ window.NODE_PROFILES = {
       totals[axis] += (answer-2)*weight;
       limits[axis] += Math.abs(weight);
     }
-    const code=axes.map(({positive,negative},i)=>(totals[i]>=0?positive:negative)[0]).join("");
+    // 全选中间项才解锁彩蛋。正反题相互抵消也能得到四个 50%，仍按常规计分。
+    const code=answers.every(answer=>answer===2) ? hiddenCode :
+      axes.map(({positive,negative},i)=>(totals[i]>=0?positive:negative)[0]).join("");
     const percentages=totals.map((total,i)=>50+50*total/limits[i]);
     return {totals,limits,percentages,code};
   }
-  window.NODE_QUIZ = {axes,questions,choices,score,modes};
+  window.NODE_QUIZ = {axes,questions,choices,score,modes,hiddenCode};
 })();
 
 </script>
@@ -3213,12 +3234,16 @@ var qrcode = function() {
 </script>
 <script>
 window.NODE_PALETTES = {
+  secret:{ink:"#075d8c",deep:"#0c3556",tint:"#dcf5ff",light:"#f1fbff",bright:"#80dbff",spot:"#40a8de",pop:"#ffcb5f"},
   DR:{ink:"#00664e",deep:"#092f2a",tint:"#ddf9ed",light:"#effff4",bright:"#7ce1bb",spot:"#20b488",pop:"#efff92"},
   DH:{ink:"#4738aa",deep:"#201b4c",tint:"#eeedff",light:"#f7f4ff",bright:"#b4acff",spot:"#7560e8",pop:"#fdff9a"},
   TR:{ink:"#93430c",deep:"#3b2319",tint:"#fff0d6",light:"#fff9e5",bright:"#ffbf70",spot:"#ed8538",pop:"#ffffa5"},
   TH:{ink:"#902047",deep:"#431627",tint:"#ffe6ee",light:"#fff6f5",bright:"#ffabc3",spot:"#df5981",pop:"#fff294"}
 };
-window.NODE_NUMBER=code=>String(Object.keys(window.NODE_PROFILES).indexOf(code)+1).padStart(2,"0");
+window.NODE_SPECIAL=code=>code===window.NODE_QUIZ.hiddenCode;
+window.NODE_CODE_TEXT=code=>window.NODE_SPECIAL(code)?"50/50":code;
+window.NODE_PALETTE_KEY=code=>window.NODE_SPECIAL(code)?"secret":code.slice(1,3);
+window.NODE_NUMBER=code=>window.NODE_SPECIAL(code)?"隐藏图鉴":String(Object.keys(window.NODE_PROFILES).indexOf(code)+1).padStart(2,"0");
 window.NODE_ICONS={
   diagnosis:"M20.8 5.8c-2-2.2-5.6-2.4-7.8 0L12 7 11 5.8a5.24 5.24 0 0 0-7.8 7L12 21l8.8-8.2a5.2 5.2 0 0 0 0-7ZM3.4 13h5.2l1.9-4.4 2.8 7.3 1.8-4H21",
   ai:"M11 4c.9 5.6 3.4 8.1 9 9-5.6.9-8.1 3.4-9 9-.9-5.6-3.4-8.1-9-9 5.6-.9 8.1-3.4 9-9Zm8-2v6m-3-3h6",
@@ -3229,7 +3254,7 @@ window.NODE_ICONS={
 };
 // One vector stage is used on screen, the 3:4 cover and the full-length report.
 window.NODE_STAGE=code=>{
- const {spot,ink,bright,pop,light}=window.NODE_PALETTES[code.slice(1,3)];
+ const {spot,ink,bright,pop,light}=window.NODE_PALETTES[window.NODE_PALETTE_KEY(code)];
  const star=(x,y,r,c)=>'<path fill="'+c+'" transform="translate('+x+' '+y+') scale('+r/30+')" d="M0-32Q3-4 30 0Q3 4 0 32Q-3 4-30 0Q-3-4 0-32"/>';
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="980" height="780" viewBox="0 0 980 780">
   <defs>
@@ -3252,16 +3277,17 @@ window.NODE_STAGE=code=>{
 };
 
 window.NODE_DIMENSIONS = code => window.NODE_QUIZ.axes.map(({name,positive,negative},i)=>{
+  if(window.NODE_SPECIAL(code))return {name,letter:"",label:["时分时合","半查半问","左右为难","一半一半"][i]};
   const [letter,label]=code[i]===positive[0]?positive:negative;
   return {name,letter,label};
 });
 window.NODE_NOTE = "本测试为职场趣味解读，文中数字和预测并非实测结论，不构成用人或职业建议。";
-window.NODE_TIE_NOTE = (code,scores) => scores?.every(n=>n===50)
+window.NODE_TIE_NOTE = (code,scores) => !window.NODE_SPECIAL(code) && scores?.every(n=>n===50)
   ? "四项均为 50%，按平分规则归入 "+code+"，仅供参考。"
   : "";
 // Only an actual answer set has percentages. The atlas indicates direction without inventing scores.
 window.NODE_TRAITS = (code,scores) => window.NODE_QUIZ.axes.map(({name,prompt,negative,positive},i)=>{
-  const value=scores?.[i]??null;
+  const value=window.NODE_SPECIAL(code)?50:(scores?.[i]??null);
   const right=code[i]===positive[0];
   const side=right?positive:negative;
   const strength=value===null?null:Math.max(value,100-value);
@@ -3282,9 +3308,10 @@ window.NODE_CARD_LINK = code => {
 
 // The poster and its standalone 3:4 cover use the same role and original wording.
 window.NODE_POSTER = async (src,code,scores=null,cover=false) => {
-  const p=window.NODE_PROFILES[code], headings=window.NODE_SECTIONS;
+  const p=window.NODE_PROFILE(code), headings=window.NODE_SECTIONS;
+  const hidden=window.NODE_SPECIAL(code);
   const {url,lan}=window.NODE_CARD_LINK(code);
-  const {ink,deep,tint,light,bright}=window.NODE_PALETTES[code.slice(1,3)];
+  const {ink,deep,tint,light,bright}=window.NODE_PALETTES[window.NODE_PALETTE_KEY(code)];
   const art=new Image(),stage=new Image(),mark=document.getElementById("brandMark");
   art.src=src;stage.src=window.NODE_STAGE(code);
   await Promise.all([art.decode(),stage.decode(),mark.decode(),document.fonts.ready]);
@@ -3377,9 +3404,9 @@ window.NODE_POSTER = async (src,code,scores=null,cover=false) => {
   rect(0,0,1200,top,0,bg);
   ctx.drawImage(stage,-21,56,1242,988);
   ctx.drawImage(mark,57,34,68,68);
-  type("AI抢饭碗测一测",140,70,39,850,deep,620,"left",sans,.7);
-  type("工作人格图鉴",1138,70,34,660,deep,245,"right");
-  const displayCode=code.split("").join("\u200a");
+  type("AI-MBTI",140,70,45,900,deep,620,"left",latin,.7);
+  type(hidden?"隐藏图鉴":"工作人格图鉴",1138,70,34,660,deep,245,"right");
+  const displayCode=window.NODE_CODE_TEXT(code).split("").join("\u200a");
   ctx.save();ctx.translate(600,253);ctx.transform(1,0,-.118,1,0,0);
   type(displayCode,0,0,258,900,ink,990,"center",latin,2);ctx.restore();
   ctx.save();
@@ -3387,7 +3414,7 @@ window.NODE_POSTER = async (src,code,scores=null,cover=false) => {
   ctx.drawImage(art,294,273,612,612);ctx.restore();
   // The serial sits outside the character silhouette.
   ctx.save();ctx.translate(83,837);ctx.rotate(-Math.PI/2);
-  type("NO. "+window.NODE_NUMBER(code)+"  /  16",0,0,30,750,ink,250,"left",latin);
+  type(hidden?"隐藏款":"NO. "+window.NODE_NUMBER(code)+"  /  16",0,0,30,750,ink,220,"left",hidden?sans:latin);
   rect(229,0,86,3,1,ink);ctx.restore();
   type(p.name,600,961,105,900,deep,1070,"center",sans,3.5);
   slogan.forEach((s,i)=>type(s,600,(slogan.length===1?1092:1067)+66*i,52,690,deep,1075,"center",sans,.65));
@@ -3397,7 +3424,7 @@ window.NODE_POSTER = async (src,code,scores=null,cover=false) => {
     const x=204+i*264;
     if(i)rect(x-132,dimY+27,2,78,1,ink+"42");
     type(name,x,dimY+39,30,540,ink,225,"center");
-    type(letter+" "+label,x,dimY+88,42,770,deep,238,"center",sans,.5);
+    type(letter?letter+" "+label:label,x,dimY+88,42,770,deep,238,"center",sans,.5);
   });
   function title(key,t,x,y,size=53){
     const scale=size/53;
@@ -3420,7 +3447,7 @@ window.NODE_POSTER = async (src,code,scores=null,cover=false) => {
     }
     rect(50,statsY,1100,732,40,tint);
     title("traits","思维倾向",95,statsY+77);
-    type(code,1101,statsY+79,45,900,ink,250,"right",latin);
+    type(window.NODE_CODE_TEXT(code),1101,statsY+79,45,900,ink,250,"right",latin);
     window.NODE_TRAITS(code,scores).forEach(({prompt,left,right,value,lean,text},i)=>{
       const row=statsY+164+i*129,axisY=row+54;
       const x=312,w=576,center=600;
@@ -3433,13 +3460,13 @@ window.NODE_POSTER = async (src,code,scores=null,cover=false) => {
       rect(center-1.5,axisY-15,3,30,2,"#708184");
       if(value!==null){rect(pos-19,axisY-19,38,38,19,"#fff");rect(pos-14,axisY-14,28,28,14,ink)}
     });
-    type(scores?"比例只代表作答倾向，不代表被 AI 替代的概率。":"图鉴仅标出典型方向，完成测试后可查看个人比例。",96,statsY+668,31,500,mute,1000);
+    type(hidden?"四项都在正中间，端水技术满分。":scores?"比例只代表作答倾向，不代表被 AI 替代的概率。":"图鉴仅标出典型方向，完成测试后可查看个人比例。",96,statsY+668,31,500,mute,1000);
     rect(65,footer,1070,2,1,"#dfe7e9");
   }
   const f=footer+(cover?0:10);
   drawQR(1009,f+148,244);
-  type("AI抢饭碗测一测",68,f+75,56,870,deep,742,"left",sans,1.5);
-  type(lan?"同一局域网内扫码查看角色":"扫码看角色，测测自己的工作",70,f+154,39,660,ink,760);
+  type("AI-MBTI",68,f+75,61,900,deep,742,"left",latin,1.5);
+  type(lan?"同一局域网内扫码查看角色":"扫码测测你的岗位 AI 含量",70,f+154,39,660,ink,760);
   type(cover?(tie||"16 道题，领一份打工人自救指南"):"趣味解读，数字与预测并非实测结论，不构成用人建议。",70,f+227,cover?31:28,520,mute,769);
   return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error("无法生成卡片")),"image/png"));
 };
@@ -3453,7 +3480,9 @@ if(location.protocol==="file:"){const art=document.createElement("script");art.s
   const profiles = window.NODE_PROFILES;
   const get = id => document.getElementById(id);
   const picture = key => window.NODE_ART?.[key] || (window.NODE_ROOT||"") + "images/" + key + ".webp";
-  const paletteOf = code => code.slice(1,3);
+  const paletteOf = window.NODE_PALETTE_KEY;
+  const isHidden = window.NODE_SPECIAL;
+  const profileFor = window.NODE_PROFILE;
   const storageKey="ai-qiangfanwan16.v6.agreement";
   const blank=()=>({mode:"quick",answers:[],step:0});
   function restore(){
@@ -3500,7 +3529,8 @@ if(location.protocol==="file:"){const art=document.createElement("script");art.s
       <li>选近一个月最常做的一类工作，一直按这类工作来答。</li>
       <li>看粗体句子，括号里是关键词。多数时候这样选「符合」，各占一半选「一半一半」，很少这样选「不符合」。</li>
       <li>快测 16 题，可接着答满 48 题。</li>
-    </ol>`);
+    </ol>
+    <p class="fine">AI 含量指工作中哪些环节适合交给 AI。结果仅供参考。</p>`);
   get("dialog").querySelector(".close").onclick=()=>get("dialog").close();
   get("dialog").onclick=e=>{if(e.target===get("dialog")) get("dialog").close()};
   function resume(){
@@ -3647,13 +3677,14 @@ if(location.protocol==="file:"){const art=document.createElement("script");art.s
     </div>`;
   }
   function profileIntro(code,context){
-    const p=profiles[code];
+    const p=profileFor(code);
     const heading=context==="dialog"?`<h2 id="dialogTitle">${p.name}</h2>`:`<h1 class="report-title">${p.name}</h1>`;
     const dimensions=window.NODE_DIMENSIONS(code).map(({name,letter,label},i)=>
-      `<div><dt>${axisIcon[i] ? '<svg aria-hidden="true" viewBox="0 0 24 24">'+axisIcon[i]+'</svg>' : ''}${name}</dt><dd><b>${letter}</b> ${label}</dd></div>`).join("");
+      `<div><dt>${axisIcon[i] ? '<svg aria-hidden="true" viewBox="0 0 24 24">'+axisIcon[i]+'</svg>' : ''}${name}</dt><dd>${letter?"<b>"+letter+"</b> ":""}${label}</dd></div>`).join("");
+    const serial=isHidden(code)?"✦ 隐藏图鉴":`图鉴 <b>${window.NODE_NUMBER(code)}</b> / 16`;
     return `<div class="profile-hero" data-palette="${paletteOf(code)}" style="${theme(code)}">
       <div class="identity">
-        <div class="id-line"><span class="code">${code}</span><span class="serial">图鉴 <b>${window.NODE_NUMBER(code)}</b> / 16</span></div>
+        <div class="id-line"><span class="code">${window.NODE_CODE_TEXT(code)}</span><span class="serial">${serial}</span></div>
         <div class="portrait"><img alt="" class="orbit" src="${window.NODE_STAGE(code)}">
           <img class="character" src="${picture(code)}" alt="${p.alt}"></div>
         <div class="identity-copy">${heading}<p class="tagline">${p.headline.replace(/[^，、]+[，、]?/gu,"<span>$&</span>")}</p></div>
@@ -3667,7 +3698,7 @@ if(location.protocol==="file:"){const art=document.createElement("script");art.s
     return `<${tag} class="part-label">${icon(window.NODE_ICONS[key])}<span>${label}</span></${tag}>`;
   }
   function recommendations(code){
-    const p=profiles[code];
+    const p=profileFor(code);
     function body(key){
       if(key==="jobs")return p[key].replace(/[^、]+、?/g,"<span>$&</span>");
       const lead=p[key].match(/^.{3,50}?[。！？]”?/u)?.[0];
@@ -3694,7 +3725,7 @@ if(location.protocol==="file:"){const art=document.createElement("script");art.s
       </div>`;
     }).join("");
     const heading=percentages?"h2":"h3";
-    const note=percentages?"百分比代表这次作答的倾向强弱，不能预测被 AI 替代的概率。"+hints:"图鉴只标出角色偏向哪一侧。完成测试后可查看个人比例。";
+    const note=isHidden(code)?"四项都在正中间，端水技术满分。想看岗位的具体倾向，可以选一项最常做的工作单独测。":percentages?"百分比代表这次作答的倾向强弱，不能预测被 AI 替代的概率。"+hints:"图鉴只标出角色偏向哪一侧。完成测试后可查看个人比例。";
     return `<section class="analysis" data-palette="${paletteOf(code)}" style="${theme(code)}">
       <div class="bar">${sectionTitle("traits",heading)}</div>
       <div class="scales">${bars}</div><p class="fine">${note}</p></section>`;
@@ -3703,8 +3734,8 @@ if(location.protocol==="file:"){const art=document.createElement("script");art.s
     return profileIntro(code,context)+recommendations(code)+traits(code)+'<p class="fine">'+window.NODE_NOTE+'</p>';
   }
   function renderCard(code){
-    const p=profiles[code];
-    document.title=p.name+" · "+code+" | "+mainTitle;
+    const p=profileFor(code);
+    document.title=p.name+" · "+window.NODE_CODE_TEXT(code)+" | "+mainTitle;
     get("card").innerHTML=`<div class="bar result-top"><b>工作人格图鉴</b><button type="button" class="primary" id="tryQuick">我也测一测</button></div>
       ${roleCard(code,"card")}`;
     get("tryQuick").onclick=()=>start("quick");
@@ -3717,7 +3748,7 @@ if(location.protocol==="file:"){const art=document.createElement("script");art.s
   document.addEventListener("click",async event=>{
     const button=event.target.closest("[data-share]");
     if(!button||button.disabled)return;
-    const code=button.dataset.share,p=profiles[code];
+    const code=button.dataset.share,p=profileFor(code);
     const message=button.parentElement.querySelector(".download-status");
     const personal=button.closest("#report") && finished();
     const values=personal?score(state.answers).percentages:null;
@@ -3804,7 +3835,8 @@ if(location.protocol==="file:"){const art=document.createElement("script");art.s
       close.length?close.join("、")+"两边的倾向比较接近。":""
     ].join("");
     get("report").innerHTML=`
-      <div class="bar result-top"><b>${current().label}结果</b><span>${icon("M5 12l5 5 9-10")} 已答 ${current().count} 题</span></div>
+      <div class="bar result-top"><b>${isHidden(code)?"解锁隐藏图鉴":current().label+"结果"}</b><span>${icon("M5 12l5 5 9-10")} 已答 ${current().count} 题</span></div>
+      ${isHidden(code)?`<p class="half-note">${current().count} 道题，全选一半一半。<strong>这份坚持倒是百分之百。</strong></p>`:""}
       ${tie?`<p class="tie-note">${tie}</p>`:""}
       ${profileIntro(code,"result")}${recommendations(code)}
       ${traits(code,percentages,hints)}
@@ -3835,7 +3867,7 @@ if(location.protocol==="file:"){const art=document.createElement("script");art.s
       if(window.localResources)await window.localResources;
       const src=window.INVITE_COVER || "images/invite.jpg";
       modal(`<h2 id="dialogTitle">保存宣传图</h2>
-        <img class="invite-image" alt="AI抢饭碗测一测，宣传封面" src="${src}">
+        <img class="invite-image" alt="AI-MBTI，宣传封面" src="${src}">
         <p class="invite-note">可长按保存。<a href="https://zhaoran-ai.github.io/ai-qiangfanwan16/" target="_blank" rel="noopener">打开线上测试</a></p>
         <a class="primary invite-file" download="${mainTitle}.jpg" href="${src}">下载封面</a>`);
       if(window.INVITE_COVER){
@@ -3853,7 +3885,7 @@ if(location.protocol==="file:"){const art=document.createElement("script");art.s
     const url=entry.href;
     if(navigator.share){
       try{
-        await navigator.share({title:mainTitle,text:"16 道题，看看咱俩是哪种打工人。",url});
+        await navigator.share({title:mainTitle,text:"来测测你的岗位 MBTI，看看这份工作的 AI 含量有多高。",url});
         return;
       }catch(error){if(error.name==="AbortError")return;}
     }
@@ -3880,12 +3912,12 @@ if(location.protocol==="file:"){const art=document.createElement("script");art.s
     document.title=mainTitle;
     const next=location.hash.slice(1) || document.body.dataset.start || "home";
     const gallery=next.match(/^atlas(?:\/([IC]?[DT]?[RH]?[SA]?))?$/);
-    const card=next.match(/^card\/([IC][DT][RH][SA])$/);
+    const card=next.match(/^card\/([IC][DT][RH][SA]|5050)$/);
     if(gallery){
       if(page!=="atlas")origin=page==="card"?"home":page;
       get("returnButton").textContent=({home:"返回首页",quiz:"继续答题",report:"返回结果",review:"回看答案"})[origin];
       show("atlas");selectDimensions(gallery[1]||"");
-    }else if(card && Object.hasOwn(profiles,card[1])){
+    }else if(card && (isHidden(card[1]) || Object.hasOwn(profiles,card[1]))){
       show("card");renderCard(card[1]);
     }else if(next==="report" && finished()){
       show("report");renderReport();
