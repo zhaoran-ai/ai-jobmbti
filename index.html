@@ -5,13 +5,16 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#fffdf6">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHBhdGggZD0iTTM2IDI4IDQ3IDNtLTQgMjZMNjAgOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjE2YTM2IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik02IDMxQzcgMjMgMTEgMTggMTggMThjMy0xMCAxNy0xMiAyMy00IDEwLTEgMTYgNyAxNiAxN1oiIGZpbGw9IiNmZmZkZjIiIHN0cm9rZT0iIzEwMmYyYyIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgPHBhdGggZD0iTTUgMzBoNTRjMCAxMi03IDIxLTE3IDI0bDEgNUgyMWwxLTVDMTIgNTEgNSA0MiA1IDMwWiIgZmlsbD0iIzAxODU2MyIgc3Ryb2tlPSIjMTAyZjJjIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNNCAzMGg1NiIgc3Ryb2tlPSIjMTAyZjJjIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0yNSAzOXY0bTE0LTR2NCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik04IDMgMTAgOWw2IDItNiAyLTIgNi0yLTYtNi0yIDYtMloiIGZpbGw9IiNmOWFkMjIiLz4KPC9zdmc+Cg==">
-  <title>测一测 AI 会不会抢你饭碗</title>
+  <title>AI抢饭碗测一测</title>
   <meta name="description" content="16 道题，看看 AI 最先接手哪部分工作，领一份打工人自救指南。免登录，答完就看结果。">
   <meta property="og:type" content="website">
+  <link rel="canonical" href="https://zhaoran-ai.github.io/ai-qiangfanwan16/">
+  <meta property="og:url" content="https://zhaoran-ai.github.io/ai-qiangfanwan16/">
+  <meta property="og:site_name" content="AI抢饭碗测一测">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:title" content="测一测 AI 会不会抢你饭碗">
+  <meta property="og:title" content="AI抢饭碗测一测">
   <meta property="og:description" content="16 道题，测出你的工作人格。哪些活 AI 能接手？你靠什么保住饭碗？">
-  <meta property="og:image" content="https://zhaoran-ai.github.io/node-16/share.jpg">
+  <meta property="og:image" content="https://zhaoran-ai.github.io/ai-qiangfanwan16/share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="一位上班族正在和 AI 机器人争夺一碗饭">
@@ -373,7 +376,7 @@ dialog:has(.profile-hero) .close{position:sticky;top:12px;margin:12px 13px -60px
 /* 首页与品牌 */
 .nav{height:82px;justify-content:space-between;border-bottom:1px solid var(--line)}
 .wordmark{color:#113a34;gap:8px;font-weight:900;letter-spacing:-.04em;font-size:1.57rem;line-height:1;white-space:nowrap;-webkit-text-stroke:.04em}
-.brand-tail{font-size:.78em;-webkit-text-stroke:.02em}
+.brand-tail{color:#00785a;font-weight:800;margin-left:.07em;-webkit-text-stroke:.02em}
 nav{gap:32px}
 nav a,nav button,.text{font-weight:650;font-size:1rem;gap:7px}
 nav a,nav button{min-height:44px}
@@ -383,7 +386,6 @@ body:has(#home:not([hidden])){
   background:radial-gradient(ellipse 55% 65% at 72% 40%, #fff3d4a8,transparent),#fffdf6;
 }
 body:has(#home:not([hidden])) .nav{border:0;color:#173d36}
-body:has(#home:not([hidden])) .brand-tail{display:none}
 #home{--pine:#103b34;--leaf:#00785a;--gold:#ffcd3e;color:var(--pine);padding-bottom:max(env(safe-area-inset-bottom),18px)}
 .splash{
  display:grid;align-items:center;grid-template-columns:43% 57%;grid-template-rows:auto auto;
@@ -395,12 +397,11 @@ body:has(#home:not([hidden])) .brand-tail{display:none}
  transform:skewX(-6deg) rotate(-2.7deg);transform-origin:30% 70%;-webkit-text-stroke:.038em}
 .pitch h1>span{display:block;position:relative;white-space:nowrap;width:max-content}
 .pitch .first{margin-left:.055em;z-index:1}
-.first b{font:1000 1.15em/.9 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;-webkit-text-stroke:.019em}
+.first b{margin-right:.06em;font:1000 1.15em/.9 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;-webkit-text-stroke:.019em}
 .shout{position:absolute;right:-.58em;top:-.19em;width:.59em;fill:#ff682e}
-.second{color:var(--leaf);margin-top:.02em}
+.second{color:var(--leaf);font-size:1.1em;margin-top:.025em;letter-spacing:.025em}
 .second>span{position:relative}
 .second svg{position:absolute;left:-1%;width:106%;height:27%;bottom:0;fill:var(--gold);z-index:-1}
-.second i{font-style:normal;display:inline-block;width:.74em;margin-left:.04em}
 .hook{font-size:clamp(1.11rem,1.58vw,1.41rem);color:#324d46;font-weight:520;line-height:1.58;margin-top:clamp(24px,2.5vw,36px)}
 .hook span{font-weight:780;color:var(--pine)}
 .duel{width:105%;margin-left:-2%;position:relative;grid-column:2;grid-row:1 / 3;aspect-ratio:4/3;isolation:isolate;pointer-events:none}
@@ -461,7 +462,6 @@ dialog:has(.steps){width:min(92%,540px)}
  #quick{padding:0 6%}
 }
 @media(max-width:1000px){
- .brand-tail{display:none}
  .sneak{display:block;padding:18px 3% 20px}
  .tease{display:flex;justify-content:space-between;align-items:center}
  .tease a{margin:0}
@@ -471,14 +471,16 @@ dialog:has(.steps){width:min(92%,540px)}
 @media(max-width:800px){
  body:has(#home:not([hidden])){background:radial-gradient(ellipse 70% 44% at 54% 43%,#ffefc395,transparent),#fffdf6}
  .nav{height:64px}
- .wordmark{font-size:1.34rem;gap:5px}
- .wordmark img{width:35px;height:35px}
+ .wordmark{font-size:clamp(16px,4.75vw,21px);gap:5px}
+ .wordmark img{width:clamp(28px,8.4vw,35px);height:auto}
+ nav{gap:clamp(9px,3.6vw,22px)}
+ nav a,nav button{white-space:nowrap;font-size:clamp(13px,3.85vw,16px)}
  .splash{display:flex;flex-direction:column;max-width:525px;margin:auto;align-items:center;padding:clamp(19px,3.5svh,36px) 0 28px}
  .pitch,.launch{padding:0;align-self:center}
  .pitch{text-align:center;width:100%}
  .pitch h1{width:max-content;margin:auto;font-size:clamp(44px,min(14.8vw,8.1svh),78px);transform-origin:center}
  .pitch h1>span{margin-inline:auto}
- .pitch .first{margin-left:.09em}
+ .pitch .first{margin-inline:auto}
  .hook{font-size:clamp(.93rem,3.94vw,1.14rem);margin-top:18px}
  .hook br{display:none}
  .hook{white-space:nowrap}
@@ -500,6 +502,9 @@ dialog:has(.steps){width:min(92%,540px)}
 }
 @media(max-width:380px){
  .sneak{padding-inline:4px}
+ .nav{width:93%}
+ .wordmark{gap:3px}
+ nav{gap:10px}
  .tease{margin-inline:10px}
  .hook{font-size:3.78vw}
  #quick{padding:0 5%;gap:4%}
@@ -519,9 +524,9 @@ dialog:has(.steps){width:min(92%,540px)}
 </head>
 <body>
 <header class="frame nav">
-  <a href="#home" class="wordmark" aria-label="测一测 AI 会不会抢你饭碗，返回首页">
+  <a href="#home" class="wordmark" aria-label="AI抢饭碗测一测，返回首页">
     <img id="brandMark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHBhdGggZD0iTTM2IDI4IDQ3IDNtLTQgMjZMNjAgOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjE2YTM2IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik02IDMxQzcgMjMgMTEgMTggMTggMThjMy0xMCAxNy0xMiAyMy00IDEwLTEgMTYgNyAxNiAxN1oiIGZpbGw9IiNmZmZkZjIiIHN0cm9rZT0iIzEwMmYyYyIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgPHBhdGggZD0iTTUgMzBoNTRjMCAxMi03IDIxLTE3IDI0bDEgNUgyMWwxLTVDMTIgNTEgNSA0MiA1IDMwWiIgZmlsbD0iIzAxODU2MyIgc3Ryb2tlPSIjMTAyZjJjIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNNCAzMGg1NiIgc3Ryb2tlPSIjMTAyZjJjIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0yNSAzOXY0bTE0LTR2NCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik04IDMgMTAgOWw2IDItNiAyLTIgNi0yLTYtNi0yIDYtMloiIGZpbGw9IiNmOWFkMjIiLz4KPC9zdmc+Cg==" width="44" height="44" alt="">
-    <span>测一测</span><span class="brand-tail">AI 会不会抢你饭碗</span>
+    <span>AI抢饭碗<span class="brand-tail">测一测</span></span>
   </a>
   <nav aria-label="主导航">
     <button type="button" id="guideButton" class="text">测试说明</button>
@@ -529,12 +534,12 @@ dialog:has(.steps){width:min(92%,540px)}
   </nav>
 </header>
 <main class="frame">
-  <section id="home" aria-label="测一测 AI 会不会抢你饭碗">
+  <section id="home" aria-label="AI抢饭碗测一测">
     <div class="splash">
       <div class="pitch">
-        <h1 aria-label="测一测 AI 会不会抢你饭碗？">
-          <span class="first"><b>AI</b> 会不会<svg class="shout" aria-hidden="true" viewBox="0 0 62 62"><path d="m6 37 6-36 13 4-14 34ZM19 42l29-29 8 12-33 21ZM28 51l30-8 1 12-30 2Z"/></svg></span>
-          <span class="second"><span>抢你饭碗<svg aria-hidden="true" viewBox="0 0 400 35" preserveAspectRatio="none"><path d="M4 18Q185-3 399 5L385 17l14 5Q217 19 0 34Z"/></svg></span><i>？</i></span>
+        <h1 aria-label="AI抢饭碗测一测">
+          <span class="first"><b>AI</b>抢饭碗<svg class="shout" aria-hidden="true" viewBox="0 0 62 62"><path d="m6 37 6-36 13 4-14 34ZM19 42l29-29 8 12-33 21ZM28 51l30-8 1 12-30 2Z"/></svg></span>
+          <span class="second"><span>测一测<svg aria-hidden="true" viewBox="0 0 400 35" preserveAspectRatio="none"><path d="M4 18Q185-3 399 5L385 17l14 5Q217 19 0 34Z"/></svg></span></span>
         </h1>
         <p class="hook">测出工作人格，<br>领一份<span>打工人自救指南</span>。</p>
       </div>
@@ -3267,8 +3272,8 @@ window.NODE_TRAITS = (code,scores) => window.NODE_QUIZ.axes.map(({name,prompt,ne
 window.NODE_CARD_LINK = code => {
   const preview=!/^https?:$/.test(location.protocol) || /^(?:localhost|0\.0\.0\.0|127\.[\d.]+|\[::1\])$/i.test(location.hostname);
   const lan=!preview && /^(?:192\.168\.|10\.|172\.(?:1[6-9]|2\d|3[01])\.)|\.local$/i.test(location.hostname);
-  // Offline previews target the planned site. No local file paths or answers enter the QR.
-  const u=new URL(preview?"https://zhaoran-ai.github.io/node-16/":location.href);
+  // Offline previews target the published site. No local file paths or answers enter the QR.
+  const u=new URL(preview?"https://zhaoran-ai.github.io/ai-qiangfanwan16/":location.href);
   u.username=u.password=u.search="";
   u.pathname=u.pathname.replace(/\/index\.html$/i,"/");
   u.hash="card/"+code;
@@ -3278,7 +3283,7 @@ window.NODE_CARD_LINK = code => {
 // The poster and its standalone 3:4 cover use the same role and original wording.
 window.NODE_POSTER = async (src,code,scores=null,cover=false) => {
   const p=window.NODE_PROFILES[code], headings=window.NODE_SECTIONS;
-  const {url,preview,lan}=window.NODE_CARD_LINK(code);
+  const {url,lan}=window.NODE_CARD_LINK(code);
   const {ink,deep,tint,light,bright}=window.NODE_PALETTES[code.slice(1,3)];
   const art=new Image(),stage=new Image(),mark=document.getElementById("brandMark");
   art.src=src;stage.src=window.NODE_STAGE(code);
@@ -3372,7 +3377,7 @@ window.NODE_POSTER = async (src,code,scores=null,cover=false) => {
   rect(0,0,1200,top,0,bg);
   ctx.drawImage(stage,-21,56,1242,988);
   ctx.drawImage(mark,57,34,68,68);
-  type("测一测 AI 会不会抢你饭碗",140,70,39,850,deep,620,"left",sans,.7);
+  type("AI抢饭碗测一测",140,70,39,850,deep,620,"left",sans,.7);
   type("工作人格图鉴",1138,70,34,660,deep,245,"right");
   const displayCode=code.split("").join("\u200a");
   ctx.save();ctx.translate(600,253);ctx.transform(1,0,-.118,1,0,0);
@@ -3433,8 +3438,8 @@ window.NODE_POSTER = async (src,code,scores=null,cover=false) => {
   }
   const f=footer+(cover?0:10);
   drawQR(1009,f+148,244);
-  type("AI 会不会抢你饭碗？",68,f+75,56,870,deep,742,"left",sans,1.5);
-  type(preview?"扫码看角色 · 网站上线后生效":lan?"同一局域网内扫码查看角色":"扫码看角色，测测自己的工作",70,f+154,39,660,ink,760);
+  type("AI抢饭碗测一测",68,f+75,56,870,deep,742,"left",sans,1.5);
+  type(lan?"同一局域网内扫码查看角色":"扫码看角色，测测自己的工作",70,f+154,39,660,ink,760);
   type(cover?(tie||"16 道题，领一份打工人自救指南"):"趣味解读，数字与预测并非实测结论，不构成用人建议。",70,f+227,cover?31:28,520,mute,769);
   return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error("无法生成卡片")),"image/png"));
 };
@@ -3449,7 +3454,7 @@ if(location.protocol==="file:"){const art=document.createElement("script");art.s
   const get = id => document.getElementById(id);
   const picture = key => window.NODE_ART?.[key] || (window.NODE_ROOT||"") + "images/" + key + ".webp";
   const paletteOf = code => code.slice(1,3);
-  const storageKey="NODE16.v6.agreement";
+  const storageKey="ai-qiangfanwan16.v6.agreement";
   const blank=()=>({mode:"quick",answers:[],step:0});
   function restore(){
     try {
@@ -3637,7 +3642,7 @@ if(location.protocol==="file:"){const art=document.createElement("script");art.s
         ${icon("M12 15V2m-5 5 5-5 5 5M5 10H4a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-1")}分享长图</button>
       <button class="card-cover" type="button" data-share="${code}" data-format="cover">
         ${icon("M4 8V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8ZM4 17l6-6 4 4 2-2 4 4M15 7.8a1.3 1.3 0 1 1-2.6 0 1.3 1.3 0 1 1 2.6 0Z")}保存封面</button>
-      ${preview?"<small>本地预览 · 二维码上线后生效</small>":lan?"<small>二维码仅限同一局域网使用</small>":""}
+      ${preview?"<small>本地预览 · 扫码打开线上图鉴</small>":lan?"<small>二维码仅限同一局域网使用</small>":""}
       <div class="download-status" role="status"></div>
     </div>`;
   }
@@ -3830,8 +3835,8 @@ if(location.protocol==="file:"){const art=document.createElement("script");art.s
       if(window.localResources)await window.localResources;
       const src=window.INVITE_COVER || "images/invite.jpg";
       modal(`<h2 id="dialogTitle">保存宣传图</h2>
-        <img class="invite-image" alt="测一测 AI 会不会抢你饭碗，宣传封面" src="${src}">
-        <p class="invite-note">可长按保存。网站上线后可直接分享测试链接。</p>
+        <img class="invite-image" alt="AI抢饭碗测一测，宣传封面" src="${src}">
+        <p class="invite-note">可长按保存。<a href="https://zhaoran-ai.github.io/ai-qiangfanwan16/" target="_blank" rel="noopener">打开线上测试</a></p>
         <a class="primary invite-file" download="${mainTitle}.jpg" href="${src}">下载封面</a>`);
       if(window.INVITE_COVER){
         get("dialog").querySelector(".invite-file").onclick=event=>{
@@ -3848,7 +3853,7 @@ if(location.protocol==="file:"){const art=document.createElement("script");art.s
     const url=entry.href;
     if(navigator.share){
       try{
-        await navigator.share({title:mainTitle,text:"测一测 AI 会不会抢你饭碗？16 道题，看看咱俩是哪种打工人。",url});
+        await navigator.share({title:mainTitle,text:"16 道题，看看咱俩是哪种打工人。",url});
         return;
       }catch(error){if(error.name==="AbortError")return;}
     }
